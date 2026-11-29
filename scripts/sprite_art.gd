@@ -27,12 +27,22 @@ const VILLAGER_NATIVE_KIND := {
 	"farmer": -1.0, "woman": -1.0, "elder": -1.0,
 	"robe_man": 1.0, "robe_woman": 1.0,
 	"town_man": 1.0, "town_woman": 1.0,
+	"wood_man": 1.0, "engineer": 1.0, "worker_man": 1.0, "worker_woman": 1.0,
 }
+## 0.6.0 civilians (walk sheets named <kind>_walk_0N).
+const PLAIN_VILLAGER_KINDS := ["wood_man", "engineer", "worker_man", "worker_woman"]
+## 0.6.0 rifleman skins; their baked outline is thin at mid/far, so they get
+## the screen-space white ring there (white outlines at every depth).
+const BOOST_SKINS := ["snow_rifleman", "snowcamo_rifleman", "dam_rifleman", "ash_rifleman"]
+const BOOST_TYPES := ["skier", "abseiler", "turret", "flamer", "drone"]
+## Boss sprite per type (all painted facing right).
+const BOSS_SPRITE := {"tank": "boss_tank", "snowcat": "boss_snowcat", "gunship": "boss_gunship", "silo": "boss_silo", "gunboat": "boss_speedboat"}
 
 static func villager_native(e: Dictionary) -> float:
 	return float(VILLAGER_NATIVE_KIND.get(str(e.get("kind", "farmer")), VILLAGER_NATIVE))
 ## Hitbox height each reference frame is scaled to (matches StageSim.SIZES).
-const TARGET_H := {"rifleman": 360.0, "kneel": 250.0, "villager": 340.0, "mg": 240.0, "paratrooper": 350.0, "sniper": 240.0, "camel": 360.0, "pier_gunner": 250.0, "rusher": 360.0, "grenadier": 250.0}
+const TARGET_H := {"rifleman": 360.0, "kneel": 250.0, "villager": 340.0, "mg": 240.0, "paratrooper": 350.0, "sniper": 240.0, "camel": 360.0, "pier_gunner": 250.0, "rusher": 360.0, "grenadier": 250.0,
+	"skier": 300.0, "abseiler": 350.0, "turret": 240.0, "flamer": 360.0}
 ## On-screen height of the whole descending paratrooper (canopy to boots) at scale 1.
 const PARA_TOTAL_H := 712.0
 ## Every frame an enemy uses while aiming or firing: all face the player.
@@ -43,7 +53,15 @@ const FRONT_FRAMES := ["rifleman_front_aim", "rifleman_front_fire", "rifleman_tq
 	"dune_rifleman_kneel_front", "dune_rifleman_kneel_front_flash", "dune_sniper", "dune_sniper_flash",
 	"coral_rifleman_front_aim", "coral_rifleman_front_fire", "coral_rifleman_tq_aim", "coral_rifleman_tq_fire",
 	"coral_rifleman_kneel_front", "coral_rifleman_kneel_front_flash", "coast_pier_gunner",
-	"coast_rusher_charge", "coast_grenadier_aim", "coast_grenadier_throw"]
+	"coast_rusher_charge", "coast_grenadier_aim", "coast_grenadier_throw",
+	"snow_rifleman_front_aim", "snow_rifleman_front_fire", "snow_rifleman_tq_aim", "snow_rifleman_tq_fire",
+	"snow_rifleman_kneel_front", "snow_rifleman_kneel_front_flash",
+	"snowcamo_rifleman_front_aim", "snowcamo_rifleman_front_fire", "snowcamo_rifleman_tq_aim", "snowcamo_rifleman_tq_fire",
+	"snowcamo_rifleman_kneel_front", "snowcamo_rifleman_kneel_front_flash",
+	"dam_rifleman_front_aim", "dam_rifleman_front_fire", "dam_rifleman_tq_aim", "dam_rifleman_tq_fire",
+	"dam_rifleman_kneel_front", "dam_rifleman_kneel_front_flash",
+	"ash_rifleman_front_aim", "ash_rifleman_front_fire", "ash_rifleman_tq_aim", "ash_rifleman_tq_fire",
+	"ash_rifleman_kneel_front", "ash_rifleman_kneel_front_flash", "dam_turret", "dam_abseiler"]
 const PICKUP_ITEM := {
 	"rice": "food_rice", "fruit": "food_crate", "canteen": "food_canteen", "ration": "food_medkit",
 	"dates": "food_dates", "bread": "food_bread", "waterskin": "food_waterskin",
@@ -131,9 +149,12 @@ const OUTLINE_MIN_DARK := 1.1
 static func outline_boost(e: Dictionary) -> bool:
 	if str(e.get("band", "")) == "near":
 		return false
-	# Only River Village skins. Prefixed dune/coral/coast art already reads.
-	if str(e.get("skin", "")) != "":
-		return false
+	if str(e.type) in BOOST_TYPES:
+		return true
+	# River Village skins and the 0.6.0 skins. Dune/coral/coast art already reads.
+	var skin := str(e.get("skin", ""))
+	if skin != "":
+		return skin in BOOST_SKINS
 	return str(e.type) in ["rifleman", "paratrooper", "mg"]
 
 static func _outline_ring(ci: CanvasItem, name: String, pos: Vector2, k: float, facing: float, col: Color, frac: float, radius: float) -> void:
@@ -257,7 +278,25 @@ static func muzzle_point(e: Dictionary, pos: Vector2) -> Vector2:
 		"speedboat":
 			return pos + Vector2(70.0 * e.scale * e.facing, -110.0 * e.scale)
 		"gunboat":
-			return pos + Vector2(140.0 * e.scale * e.facing, -160.0 * e.scale)
+			return pos + Vector2(e.size.x * e.scale * 0.02 * e.facing, -e.size.y * e.scale * 0.66)
+		"turret":
+			var kt := scale_for(e, "dam_turret", TARGET_H.turret)
+			return pos + Vector2(-250.0 * kt * front_flip(e), -380.0 * kt)
+		"abseiler":
+			var ka := scale_for(e, "dam_abseiler", TARGET_H.abseiler * 1.7)
+			if e.state == "descend":
+				return pos + Vector2(-60.0 * ka * front_flip(e), -330.0 * ka)
+			return pos + Vector2(MUZZLE.stand.x * _soldier_k(e, false) * front_flip(e), MUZZLE.stand.y * _soldier_k(e, false))
+		"skier":
+			var kk := scale_for(e, "snow_skier", TARGET_H.skier)
+			return pos + Vector2(120.0 * kk * e.facing, -470.0 * kk)
+		"flamer":
+			var kf := scale_for(e, "ash_flamer_walk", TARGET_H.flamer)
+			return pos + Vector2(360.0 * kf * e.facing, -470.0 * kf)
+		"drone":
+			return pos + Vector2(0.0, 60.0 * e.scale)
+		"tank", "snowcat", "gunship", "silo":
+			return pos
 		"pier_gunner":
 			var kp: float = scale_for(e, "coast_pier_gunner", TARGET_H.pier_gunner) if tex("coast_pier_gunner") != null else float(e.scale)
 			return pos + Vector2(40.0 * kp * front_flip(e), -150.0 * kp)
@@ -301,6 +340,9 @@ static func soldier(ci: CanvasItem, e: Dictionary, pos: Vector2, t: float) -> vo
 	var k := _soldier_k(e, kneel)
 	var f := front_flip(e)
 	var boost := outline_boost(e)
+	if e.get("camo", false):
+		# White camouflage reads faint in the blizzard until he fires.
+		mod.a *= lerpf(0.42, 1.0, clampf(float(e.get("reveal", 0.0)), 0.0, 1.0))
 	if is_wading(e):
 		var wet: float = float(e.get("submerge", 0.48))
 		ripple(ci, pos, k, e.alpha, t, int(e.get("id", 0)))
@@ -358,13 +400,13 @@ static func mg_nest(ci: CanvasItem, e: Dictionary, pos: Vector2, t: float) -> vo
 static func _villager_frame(kind: String, pose: String) -> String:
 	if kind.begins_with("robe_"):
 		return "dune_%s_%s" % [kind, pose]
-	if kind.begins_with("town_"):
+	if kind.begins_with("town_") or kind in PLAIN_VILLAGER_KINDS:
 		return "%s_%s" % [kind, pose]
 	return "villager_%s_%s" % [kind, pose]
 
 static func villager(ci: CanvasItem, e: Dictionary, pos: Vector2, t: float) -> void:
 	var kind: String = str(e.get("kind", "farmer"))
-	if not (kind in ["farmer", "woman", "elder", "robe_man", "robe_woman", "town_man", "town_woman"]):
+	if not (kind in ["farmer", "woman", "elder", "robe_man", "robe_woman", "town_man", "town_woman"] + PLAIN_VILLAGER_KINDS):
 		kind = "farmer"
 	var ref := _villager_frame(kind, "walk_01")
 	if tex(ref) == null:
@@ -482,20 +524,12 @@ static func jeep(ci: CanvasItem, e: Dictionary, pos: Vector2, t: float) -> void:
 static func speedboat(ci: CanvasItem, e: Dictionary, pos: Vector2, t: float) -> void:
 	_vehicle_sprite(ci, e, pos, t, "coast_speedboat")
 
-static func gunboat(ci: CanvasItem, e: Dictionary, pos: Vector2, t: float) -> void:
-	_vehicle_sprite(ci, e, pos, t, "coast_gunboat")
-	if e.get("gunner2_alive", false) and e.state != "dying":
-		var s: float = e.scale
-		var ox: float = (e.size.x * s * -0.06) * (1.0 if e.facing > 0.0 else -1.0)
-		var gp := pos + Vector2(ox, -18.0 * s)
-		var frame := "coral_rifleman_aim_front"
-		if tex(frame) == null:
-			frame = "rifleman_aim_front"
-		if tex(frame) != null:
-			var gk := 0.42 * s
-			draw(ci, frame, gp, gk, -1.0 if e.facing < 0.0 else 1.0, flash_mod(e))
-		if e.muzzle > 0.0:
-			front_flash(ci, gp + Vector2(20.0 * s * e.facing, -70.0 * s), 22.0 * s, e.alpha, int(e.get("id", 0)) + 17)
+## 0.6.0 cannon speedboat (the Coral Coast arena boss). The cannon gunner and
+## the driver are painted on the boat; the view adds soot over a dead crewman.
+static func gunboat(ci: CanvasItem, e: Dictionary, pos: Vector2, t: float, dead_rects: Array = []) -> void:
+	boss(ci, e, pos, t, dead_rects)
+	if e.muzzle > 0.0 and e.get("gunner_alive", false) and e.state != "dying":
+		front_flash(ci, muzzle_point(e, pos), 26.0 * float(e.scale) + 6.0, e.alpha, int(e.get("id", 0)) + 17)
 
 static func pier_gunner(ci: CanvasItem, e: Dictionary, pos: Vector2, t: float) -> void:
 	var frame := "coast_pier_gunner"
@@ -560,3 +594,187 @@ static func enemy_grenade(ci: CanvasItem, pos: Vector2, shadow_at: Vector2, u: f
 		draw(ci, "coast_grenade", pos, k, 1.0, Color(1, 1, 1, alpha), u * 6.0)
 	else:
 		ci.draw_circle(pos, 10.0, Color(0.35, 0.42, 0.22, alpha))
+
+# ------------------------------------------------------------------ 0.6.0
+## Horizontal draw scale sign used for a moving figure (walkers, skiers,
+## flamers, camels and path vehicles). Tests compare this against the
+## direction each master is painted in, so nobody walks backwards.
+static func draw_flip(e: Dictionary) -> float:
+	match str(e.type):
+		"villager":
+			return villager_flip(e)
+		"rusher":
+			return front_flip(e)
+		"rifleman", "paratrooper", "mg", "sniper", "pier_gunner", "grenadier", "turret", "abseiler":
+			return front_flip(e)
+	return 1.0 if float(e.facing) >= 0.0 else -1.0
+
+## Frame a moving figure is drawn with (for the facing tests).
+static func walk_frame(e: Dictionary) -> String:
+	match str(e.type):
+		"villager":
+			var kind := str(e.get("kind", "farmer"))
+			return _villager_frame(kind, "walk_01")
+		"rusher":
+			return "coast_rusher_charge"
+		"skier":
+			return "snow_skier"
+		"flamer":
+			return "ash_flamer_walk"
+		"camel":
+			return "dune_camel"
+		"technical":
+			return "dune_technical"
+		"convoy":
+			return "dune_convoy"
+		"jeep":
+			return "coast_jeep"
+		"speedboat":
+			return "coast_speedboat"
+	return ""
+
+static func skier(ci: CanvasItem, e: Dictionary, pos: Vector2, t: float) -> void:
+	var k := scale_for(e, "snow_skier", TARGET_H.skier)
+	var f := 1.0 if float(e.facing) >= 0.0 else -1.0
+	var mod := flash_mod(e)
+	if e.state == "dying":
+		mod.a = clampf(float(e.timer) / 0.5, 0.0, 1.0)
+		draw(ci, "snow_skier", pos, k, f, mod, float(e.get("fall_rot", 0.0)) * f)
+		return
+	shadow(ci, pos, 150.0 * k, e.alpha)
+	# Spray of snow behind the skis.
+	for i in 4:
+		var back := Vector2(-f * (60.0 + 34.0 * i) * k * 4.0, -6.0 - 8.0 * sin(t * 9.0 + i))
+		ci.draw_circle(pos + back, (10.0 - i * 2.0) * k * 4.0, Color(0.95, 0.97, 1.0, 0.35 * e.alpha))
+	draw_sticker(ci, "snow_skier", pos, k, f, mod, 1.0, outline_boost(e))
+	if e.muzzle > 0.0:
+		front_flash(ci, muzzle_point(e, pos), 30.0 * float(e.scale) + 6.0, e.alpha, e.id)
+
+static func abseiler(ci: CanvasItem, e: Dictionary, pos: Vector2, t: float) -> void:
+	if e.state == "descend" or (e.state == "dying" and not e.get("landed", false)):
+		var k := scale_for(e, "dam_abseiler", TARGET_H.abseiler * 1.7)
+		var top := Vector2(pos.x, float(e.get("rope_top", 250.0)))
+		# Rope from the dam crest to his hands.
+		var hand := pos + Vector2(0.0, -fig_h("dam_abseiler") * k)
+		ci.draw_line(top, hand, Color(0.12, 0.1, 0.08, e.alpha), maxf(2.0, 5.0 * float(e.scale)))
+		ci.draw_line(top, hand, Color(0.86, 0.78, 0.55, e.alpha), maxf(1.0, 2.5 * float(e.scale)))
+		var mod := flash_mod(e)
+		if e.state == "dying":
+			mod.a = clampf(float(e.timer) / 0.5, 0.0, 1.0)
+		draw_sticker(ci, "dam_abseiler", pos, k, front_flip(e), mod, 1.0, outline_boost(e))
+		var at := muzzle_point(e, pos)
+		if e.muzzle > 0.0:
+			front_flash(ci, at, 28.0 * float(e.scale) + 6.0, e.alpha, e.id)
+		if e.state == "descend" and float(e.timer) < 0.6:
+			warn_ring(ci, at, clampf(1.0 - float(e.timer) / 0.6, 0.0, 1.0), t, e.scale)
+		return
+	soldier(ci, e, pos, t)
+
+static func turret(ci: CanvasItem, e: Dictionary, pos: Vector2, t: float) -> void:
+	var k := scale_for(e, "dam_turret", TARGET_H.turret)
+	var mod := flash_mod(e)
+	if e.state == "dying":
+		mod = Color(0.45, 0.4, 0.38, clampf(float(e.timer) / 0.6, 0.0, 1.0))
+	draw_sticker(ci, "dam_turret", pos, k, front_flip(e), mod, 1.0, outline_boost(e))
+	var at := muzzle_point(e, pos)
+	if e.state == "burst" and e.muzzle > 0.0:
+		front_flash(ci, at, 40.0 * float(e.scale) + 8.0, e.alpha, e.id)
+	if e.state == "aim" and float(e.timer) < 0.7:
+		warn_ring(ci, at, clampf(1.0 - float(e.timer) / 0.7, 0.0, 1.0), t, e.scale)
+
+static func flamer(ci: CanvasItem, e: Dictionary, pos: Vector2, t: float) -> void:
+	var k := scale_for(e, "ash_flamer_walk", TARGET_H.flamer)
+	var f := 1.0 if float(e.facing) >= 0.0 else -1.0
+	var mod := flash_mod(e)
+	if e.state == "dying":
+		mod.a = clampf(float(e.timer) / 0.5, 0.0, 1.0)
+		draw(ci, "ash_flamer_walk", pos, k, f, mod, float(e.get("fall_rot", 0.0)) * f)
+		return
+	shadow(ci, pos, 70.0 * k * 4.0, e.alpha)
+	var frame := "ash_flamer_fire" if e.state == "flame" else "ash_flamer_walk"
+	var bob := Vector2(0.0, -absf(sin(float(e.age) * 7.0)) * 6.0 * float(e.scale)) if e.state == "walk" else Vector2.ZERO
+	draw_sticker(ci, frame, pos + bob, k, f, mod, 1.0, outline_boost(e) and frame != "ash_flamer_fire")
+	var at := muzzle_point(e, pos)
+	if e.state == "flare":
+		# Telegraph: the pilot flame flares for 0.6 s before the burst.
+		var a := 0.5 + 0.5 * sin(t * 40.0)
+		ci.draw_circle(at, (18.0 + 10.0 * a) * float(e.scale) * 1.6, Color(1.0, 0.55, 0.12, 0.55 * e.alpha))
+		ci.draw_circle(at, 9.0 * float(e.scale) * 1.6, Color(1.0, 0.95, 0.6, e.alpha))
+		warn_ring(ci, at, 1.0, t, e.scale)
+
+static func drone(ci: CanvasItem, e: Dictionary, pos: Vector2, t: float) -> void:
+	var m := meta("ash_drone")
+	var used := float(m[6] - m[4]) if not m.is_empty() else 700.0
+	var k: float = e.size.x * float(e.scale) / maxf(1.0, used)
+	var mod := flash_mod(e)
+	var rot := 0.0
+	if e.state == "dying":
+		mod.a = clampf(float(e.timer) / 0.5, 0.0, 1.0); rot = float(e.get("fall_rot", 0.0))
+	else:
+		rot = clampf(float(e.vx) / 1600.0, -0.25, 0.25)
+	draw_sticker(ci, "ash_drone", pos, k, 1.0 if float(e.facing) >= 0.0 else -1.0, mod, 1.0, e.state != "dying")
+	# Red eye blink.
+	if e.state != "dying" and int(t * 4.0 + e.id) % 2 == 0:
+		ci.draw_circle(pos + Vector2(0.0, 8.0 * float(e.scale)), 5.0 * float(e.scale) + 2.0, Color(1.0, 0.15, 0.1, 0.9 * e.alpha))
+
+## Arena bosses: painted vehicle with scorch marks over dead parts, the silo
+## grows out of its pad.
+static func boss(ci: CanvasItem, e: Dictionary, pos: Vector2, t: float, part_rects: Array) -> void:
+	var name: String = BOSS_SPRITE.get(str(e.type), "")
+	if tex(name) == null:
+		return
+	var m := meta(name)
+	var fig := float(m[7] - m[5]) if not m.is_empty() else 300.0
+	var k: float = e.size.y * e.scale / maxf(1.0, fig)
+	var f := 1.0 if float(e.facing) >= 0.0 else -1.0
+	var mod := flash_mod(e)
+	if e.state == "dying":
+		mod = Color(0.5, 0.44, 0.4, clampf(float(e.timer) / 0.9, 0.0, 1.0))
+	if e.type == "silo":
+		draw_rising(ci, name, pos, k, f, mod, clampf(float(e.rise), 0.0, 1.0))
+	else:
+		if e.type in ["tank", "snowcat"]:
+			shadow(ci, pos, e.size.x * e.scale * 0.55, 0.32 * e.alpha)
+		var bounce := sin(t * 14.0) * 2.0 if e.state == "drive" else 0.0
+		var rot := 0.0
+		if e.type == "gunship":
+			rot = (-0.06 * f if e.state == "fly" else 0.0) + (f * minf(0.9, float(e.get("crash_t", 0.0)) * 0.6) if e.state == "crash" else 0.0)
+		draw(ci, name, pos + Vector2(0, bounce), k, f, mod, rot)
+	# Dead gunners and pods: soot and a thin smoke curl over that spot.
+	for r in part_rects:
+		var rr: Rect2 = r
+		var c := rr.get_center()
+		ci.draw_circle(c, rr.size.length() * 0.32, Color(0.05, 0.04, 0.03, 0.78 * e.alpha))
+		for i in 3:
+			var up := Vector2(sin(t * 1.7 + i * 2.0) * 10.0, -fmod(t * 40.0 + i * 22.0, 70.0))
+			ci.draw_circle(c + up, rr.size.length() * (0.16 + 0.05 * i), Color(0.2, 0.19, 0.18, 0.32 * e.alpha))
+
+static func boss_part_glow(ci: CanvasItem, rect: Rect2, kind: String, t: float, alpha: float) -> void:
+	if kind == "core":
+		var p := 0.5 + 0.5 * sin(t * 5.0)
+		ci.draw_arc(rect.get_center(), rect.size.length() * 0.42, 0.0, TAU, 28, Color(1.0, 0.45, 0.1, (0.35 + 0.4 * p) * alpha), 4.0)
+
+static func projectile(ci: CanvasItem, kind: String, pos: Vector2, prev: Vector2, shadow_at: Vector2, u: float, alpha: float = 1.0) -> void:
+	var pulse := 0.65 + 0.35 * sin(u * PI * 6.0)
+	ci.draw_set_transform(shadow_at, 0.0, Vector2(1.0, 0.42))
+	ci.draw_circle(Vector2.ZERO, 24.0 + 6.0 * pulse, Color(0.05, 0.04, 0.03, 0.45 * alpha * pulse))
+	ci.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+	ci.draw_arc(shadow_at, 20.0 + 8.0 * pulse, 0.0, TAU, 24, Color(1.0, 0.2, 0.1, 0.7 * alpha), 2.5)
+	var dir := (pos - prev)
+	var ang := dir.angle() if dir.length() > 0.01 else 0.0
+	match kind:
+		"shell":
+			ci.draw_circle(pos, 15.0, Color(1.0, 1.0, 1.0, alpha))
+			ci.draw_circle(pos, 12.0, Color(0.16, 0.14, 0.12, alpha))
+			ci.draw_circle(pos, 6.0, Color(1.0, 0.6, 0.2, alpha * pulse))
+		"rocket", "missile":
+			var L := 46.0 if kind == "rocket" else 70.0
+			var d := Vector2.from_angle(ang)
+			var n := d.orthogonal()
+			ci.draw_line(pos - d * L * 1.6, pos - d * L * 0.5, Color(0.8, 0.78, 0.74, 0.35 * alpha), 10.0)
+			ci.draw_line(pos - d * L * 0.5, pos + d * L * 0.5, Color(1.0, 1.0, 1.0, alpha), 14.0)
+			ci.draw_line(pos - d * L * 0.5, pos + d * L * 0.5, Color(0.32, 0.33, 0.3, alpha), 9.0)
+			ci.draw_colored_polygon(PackedVector2Array([pos + d * L * 0.5 + n * 5.0, pos + d * L * 0.75, pos + d * L * 0.5 - n * 5.0]), Color(0.75, 0.2, 0.12, alpha))
+			ci.draw_circle(pos - d * L * 0.55, 9.0 * pulse, Color(1.0, 0.7, 0.25, alpha))
+		_:
+			enemy_grenade(ci, pos, shadow_at, u, alpha)

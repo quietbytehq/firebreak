@@ -105,6 +105,10 @@ static func road_for(type: String, band: String = "mid") -> String:
 		return "sand_far" if band == "far" else "sand"
 	if type in ["speedboat", "gunboat"]:
 		return "water_far" if band == "far" else "water"
+	if type == "tank":
+		return "track"
+	if type == "snowcat":
+		return "plaza"
 	return ""
 
 ## Vertical error between this entity's feet and their contact line, or -1
@@ -112,10 +116,15 @@ static func road_for(type: String, band: String = "mid") -> String:
 ## mid-air death) and should not be tested against the ground map.
 static func feet_off(stage: Dictionary, e: Dictionary) -> float:
 	var tname := str(e.get("type", ""))
-	if tname in ["heli", "food", "powerup"]:
+	if tname in AIRBORNE_TYPES:
 		return -1.0
-	if tname == "paratrooper" and not e.get("landed", false):
+	if tname in ["paratrooper", "abseiler"] and not e.get("landed", false):
 		return -1.0
+	if e.get("on_ice", false):
+		var iy := ice_y(stage, float(e.x))
+		if iy < 0.0:
+			return -1.0
+		return absf(float(e.get("ground_y", e.get("y", 0.0))) - iy)
 	var y := float(e.get("y", 0.0))
 	var path := str(e.get("path", ""))
 	if path != "":
@@ -140,7 +149,7 @@ static func feet_slack(e: Dictionary) -> float:
 	var tname := str(e.get("type", ""))
 	if tname == "camel":
 		return 3.0 * float(e.get("scale", 1.0)) + 2.0
-	if tname in ["speedboat", "gunboat"]:
+	if tname in ["speedboat", "gunboat", "tank", "snowcat"]:
 		return 16.0
 	if e.get("wading", false):
 		return 10.0
@@ -179,7 +188,10 @@ static func has_water(stage: Dictionary) -> bool:
 	return not water_spans(stage).is_empty() or not _points(water_section(stage)).is_empty()
 
 ## Boats, vehicles, pickups and pier crews are never "wading" infantry.
-const DRY_TYPES := ["speedboat", "gunboat", "heli", "food", "powerup", "truck", "technical", "convoy", "jeep", "camel", "pier_gunner", "grenadier"]
+const DRY_TYPES := ["speedboat", "gunboat", "heli", "food", "powerup", "truck", "technical", "convoy", "jeep", "camel", "pier_gunner", "grenadier",
+	"tank", "snowcat", "gunship", "silo", "skier", "abseiler", "turret", "flamer", "drone"]
+## Flying things are never tested against the ground map.
+const AIRBORNE_TYPES := ["heli", "food", "powerup", "gunship", "drone"]
 
 static func in_water(stage: Dictionary, band: String, x: float, type: String = "") -> bool:
 	if type in DRY_TYPES:
@@ -192,7 +204,7 @@ static func in_water(stage: Dictionary, band: String, x: float, type: String = "
 
 ## True when a civilian may stand or walk here: on land, never in water.
 static func on_land(stage: Dictionary, band: String, x: float) -> bool:
-	return on_ground(stage, band, x) and not in_water(stage, band, x, "villager")
+	return on_ground(stage, band, x) and not in_water(stage, band, x, "villager") and not in_lava(stage, band, x)
 
 ## True when a ground figure at (band, x) has water under its feet, or
 ## immediately behind them (a near parapet with only sea behind, for
@@ -210,3 +222,54 @@ static func water_under_or_behind(stage: Dictionary, band: String, x: float, typ
 	if local.is_empty():
 		return false
 	return in_spans(local, x) and water_y(stage, x, band) > 0.0
+
+## 0.6.0 lava (Volcanic Island Base): per-band x spans nobody may stand in.
+## Ground spans already leave these gaps; the lava block lets tests prove it.
+static func lava_spans(stage: Dictionary, band: String) -> Array:
+	var lava = stage.get("lava", {})
+	if not (lava is Dictionary):
+		return []
+	var bands = lava.get("bands", {})
+	if bands is Dictionary and bands.has(band):
+		return _spans(bands[band] if bands[band] is Dictionary else {})
+	return []
+
+static func in_lava(stage: Dictionary, band: String, x: float) -> bool:
+	var spans := lava_spans(stage, band)
+	if spans.is_empty():
+		return false
+	for s in spans:
+		if x >= float(s[0]) and x <= float(s[1]):
+			return true
+	return false
+
+## 0.6.0 frozen lake (Snowbound Pass): only the scripted cracking-ice event
+## plants figures here. It is not ground: no band's spans include it.
+static func ice_section(stage: Dictionary) -> Dictionary:
+	var d = stage.get("ice", {})
+	return d if d is Dictionary else {}
+
+static func ice_spans(stage: Dictionary) -> Array:
+	return _spans(ice_section(stage))
+
+static func ice_y(stage: Dictionary, x: float) -> float:
+	var pts := _points(ice_section(stage))
+	if pts.is_empty():
+		return -1.0
+	return interp_y(pts, x)
+
+static func on_ice(stage: Dictionary, x: float) -> bool:
+	var spans := ice_spans(stage)
+	if spans.is_empty():
+		return false
+	for s in spans:
+		if x >= float(s[0]) and x <= float(s[1]):
+			return true
+	return false
+
+## The walkable ground span of a band that contains x, or [] if x is off ground.
+static func span_at(stage: Dictionary, band: String, x: float) -> Array:
+	for s in ground_spans(stage, band):
+		if x >= float(s[0]) and x <= float(s[1]):
+			return [float(s[0]), float(s[1])]
+	return []

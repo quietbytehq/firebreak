@@ -17,6 +17,8 @@ var chatter_in := 7.0
 var story_index := 0
 var said_low_health := false
 var said_low_ammo := false
+## Arena bosses (kept in step with StageSim.BOSS_TYPES).
+const BOSS_TYPES := ["gunboat", "tank", "snowcat", "gunship", "silo"]
 var said_boss := false
 var said_boss_down := false
 var hint_pending := false
@@ -103,14 +105,14 @@ func on_event(name: String, _d: Dictionary, sim) -> void:
 				push_line("Rayan", t, "event")
 		"spawn":
 			var e: Dictionary = _d.get("entity", {})
-			if str(e.get("type", "")) == "gunboat" and not said_boss:
+			if str(e.get("type", "")) in BOSS_TYPES and not said_boss:
 				said_boss = true
 				var t := _rayan_map("boss_appears")
 				if t != "":
 					push_line("Rayan", t, "event")
 		"kill":
 			var e2: Dictionary = _d.get("entity", {})
-			if str(e2.get("type", "")) == "gunboat" and not said_boss_down:
+			if str(e2.get("type", "")) in BOSS_TYPES and not said_boss_down:
 				said_boss_down = true
 				var t2 := _rayan_map("boss_down")
 				if t2 != "":

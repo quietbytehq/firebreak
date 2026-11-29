@@ -1,0 +1,538 @@
+{
+ "id": "snowbound_pass",
+ "number": 4,
+ "name": "Snowbound Pass",
+ "subtitle": "A mountain lodge in a blizzard",
+ "background": "res://assets/backgrounds/snowbound_pass.jpg",
+ "world_width": 3840,
+ "duration": 180,
+ "enemy_quota": 122,
+ "music": "music_snowbound_pass",
+ "ambience": "ambience_snow",
+ "soldier_prefix": "snow_rifleman",
+ "camo_prefix": "snowcamo_rifleman",
+ "camo_chance": 0.3,
+ "villager_kinds": [
+  "wood_man"
+ ],
+ "shimmer": 0.0,
+ "light": {
+  "tint": [
+   0.8,
+   0.86,
+   0.96
+  ],
+  "lift": 0.05
+ },
+ "arena": {
+  "type": "snowcat",
+  "t": 144.0,
+  "band": "mid",
+  "scale": 0.6,
+  "hold_frac": 0.66
+ },
+ "scroll": [
+  [
+   0,
+   0
+  ],
+  [
+   36,
+   0
+  ],
+  [
+   52,
+   640
+  ],
+  [
+   86,
+   640
+  ],
+  [
+   108,
+   1400
+  ],
+  [
+   128,
+   1400
+  ],
+  [
+   144,
+   1920
+  ],
+  [
+   180,
+   1920
+  ]
+ ],
+ "bands": {
+  "far": {
+   "scale": 0.26,
+   "damage": 3,
+   "hit_chance": 0.55,
+   "score_mult": 1.5,
+   "zones": [
+    [
+     0,
+     450,
+     592
+    ],
+    [
+     1600,
+     3840,
+     560
+    ]
+   ]
+  },
+  "mid": {
+   "scale": 0.44,
+   "damage": 5,
+   "hit_chance": 0.8,
+   "score_mult": 1.2,
+   "zones": [
+    [
+     1600,
+     3840,
+     690
+    ]
+   ]
+  },
+  "near": {
+   "scale": 0.85,
+   "damage": 8,
+   "hit_chance": 0.9,
+   "score_mult": 1.0,
+   "zones": [
+    [
+     0,
+     3840,
+     760
+    ]
+   ]
+  }
+ },
+ "ground": {
+  "near": {
+   "points": [
+    [
+     0,
+     762
+    ],
+    [
+     1920,
+     760
+    ],
+    [
+     3840,
+     760
+    ]
+   ],
+   "spans": [
+    [
+     0,
+     3840
+    ]
+   ]
+  },
+  "mid": {
+   "points": [
+    [
+     1600,
+     694
+    ],
+    [
+     1920,
+     692
+    ],
+    [
+     2600,
+     688
+    ],
+    [
+     3200,
+     690
+    ],
+    [
+     3840,
+     690
+    ]
+   ],
+   "spans": [
+    [
+     1600,
+     3840
+    ]
+   ]
+  },
+  "far": {
+   "points": [
+    [
+     0,
+     594
+    ],
+    [
+     450,
+     590
+    ],
+    [
+     1600,
+     548
+    ],
+    [
+     2300,
+     550
+    ],
+    [
+     3000,
+     556
+    ],
+    [
+     3840,
+     568
+    ]
+   ],
+   "spans": [
+    [
+     0,
+     450
+    ],
+    [
+     1600,
+     3840
+    ]
+   ]
+  }
+ },
+ "roads": {
+  "plaza": {
+   "points": [
+    [
+     2000,
+     712
+    ],
+    [
+     2600,
+     708
+    ],
+    [
+     3200,
+     706
+    ],
+    [
+     3840,
+     704
+    ],
+    [
+     4400,
+     704
+    ]
+   ]
+  }
+ },
+ "ice": {
+  "points": [
+   [
+    300,
+    668
+   ],
+   [
+    800,
+    672
+   ],
+   [
+    1300,
+    680
+   ]
+  ],
+  "spans": [
+   [
+    300,
+    1300
+   ]
+  ],
+  "band": "mid",
+  "scale": 0.4,
+  "hold": 5.0
+ },
+ "ambient": [
+  {
+   "type": "rifleman",
+   "from": 3.0,
+   "until": 999.0,
+   "every": [
+    0.8,
+    1.35
+   ],
+   "max_alive": 8,
+   "bands": {
+    "far": 0.32,
+    "mid": 0.43,
+    "near": 0.25
+   }
+  },
+  {
+   "type": "villager",
+   "from": 8.0,
+   "until": 170.0,
+   "every": [
+    6.0,
+    10.0
+   ],
+   "max_alive": 3,
+   "bands": {
+    "far": 0.4,
+    "mid": 0.6
+   }
+  },
+  {
+   "type": "food",
+   "from": 14.0,
+   "until": 165.0,
+   "every": [
+    16.0,
+    22.0
+   ],
+   "max_alive": 2,
+   "kinds": {
+    "bread": 1.0,
+    "ration": 0.8,
+    "canteen": 0.8,
+    "water": 0.6
+   }
+  },
+  {
+   "type": "powerup",
+   "from": 22.0,
+   "until": 150.0,
+   "every": [
+    19.0,
+    27.0
+   ],
+   "max_alive": 1,
+   "kinds": {
+    "grenade": 0.35,
+    "rapid": 0.2,
+    "spread": 0.15,
+    "cash_small": 0.18,
+    "ammo": 0.12
+   }
+  },
+  {
+   "type": "skier",
+   "from": 50.0,
+   "until": 165.0,
+   "every": [
+    8.0,
+    13.0
+   ],
+   "max_alive": 1,
+   "bands": {
+    "mid": 0.7,
+    "far": 0.3
+   }
+  }
+ ],
+ "waves": [
+  {
+   "t": 2.0,
+   "type": "rifleman",
+   "band": "far",
+   "count": 3,
+   "interval": 0.7
+  },
+  {
+   "t": 6.0,
+   "type": "rifleman",
+   "band": "near",
+   "count": 2,
+   "interval": 0.7
+  },
+  {
+   "t": 12.0,
+   "type": "rifleman",
+   "band": "mid",
+   "ice": true,
+   "count": 3,
+   "interval": 0.8
+  },
+  {
+   "t": 18.0,
+   "type": "villager",
+   "band": "far"
+  },
+  {
+   "t": 22.0,
+   "type": "food",
+   "kind": "bread"
+  },
+  {
+   "t": 26.0,
+   "type": "rifleman",
+   "band": "near",
+   "count": 3,
+   "interval": 0.55
+  },
+  {
+   "t": 34.0,
+   "type": "rifleman",
+   "band": "far",
+   "count": 3,
+   "interval": 0.6
+  },
+  {
+   "t": 40.0,
+   "type": "rifleman",
+   "band": "mid",
+   "ice": true,
+   "count": 3,
+   "interval": 0.7
+  },
+  {
+   "t": 46.0,
+   "type": "rifleman",
+   "band": "near",
+   "count": 2,
+   "interval": 0.6
+  },
+  {
+   "t": 54.0,
+   "type": "skier",
+   "band": "mid",
+   "from": "right"
+  },
+  {
+   "t": 58.0,
+   "type": "rifleman",
+   "band": "mid",
+   "count": 4,
+   "interval": 0.5
+  },
+  {
+   "t": 64.0,
+   "type": "rifleman",
+   "band": "mid",
+   "ice": true,
+   "count": 2,
+   "interval": 0.8
+  },
+  {
+   "t": 66.0,
+   "type": "villager",
+   "band": "mid",
+   "count": 2,
+   "interval": 0.5
+  },
+  {
+   "t": 72.0,
+   "type": "skier",
+   "band": "far",
+   "from": "left"
+  },
+  {
+   "t": 76.0,
+   "type": "powerup",
+   "kind": "grenade"
+  },
+  {
+   "t": 80.0,
+   "type": "rifleman",
+   "band": "mid",
+   "ice": true,
+   "count": 2,
+   "interval": 0.8
+  },
+  {
+   "t": 86.0,
+   "type": "rifleman",
+   "band": "far",
+   "count": 4,
+   "interval": 0.5
+  },
+  {
+   "t": 92.0,
+   "type": "rifleman",
+   "band": "far",
+   "count": 3,
+   "interval": 0.5
+  },
+  {
+   "t": 98.0,
+   "type": "skier",
+   "band": "mid",
+   "from": "left"
+  },
+  {
+   "t": 104.0,
+   "type": "rifleman",
+   "band": "mid",
+   "count": 4,
+   "interval": 0.45
+  },
+  {
+   "t": 112.0,
+   "type": "skier",
+   "band": "mid",
+   "from": "right"
+  },
+  {
+   "t": 116.0,
+   "type": "food",
+   "kind": "ration"
+  },
+  {
+   "t": 120.0,
+   "type": "rifleman",
+   "band": "near",
+   "count": 3,
+   "interval": 0.55
+  },
+  {
+   "t": 128.0,
+   "type": "rifleman",
+   "band": "far",
+   "count": 3,
+   "interval": 0.5
+  },
+  {
+   "t": 134.0,
+   "type": "skier",
+   "band": "far",
+   "from": "right"
+  },
+  {
+   "t": 144.0,
+   "type": "snowcat",
+   "band": "mid",
+   "scale": 0.6
+  },
+  {
+   "t": 152.0,
+   "type": "rifleman",
+   "band": "mid",
+   "count": 3,
+   "interval": 0.5
+  },
+  {
+   "t": 156.0,
+   "type": "powerup",
+   "kind": "ammo"
+  },
+  {
+   "t": 160.0,
+   "type": "skier",
+   "band": "mid",
+   "from": "left"
+  },
+  {
+   "t": 168.0,
+   "type": "rifleman",
+   "band": "far",
+   "count": 3,
+   "interval": 0.5
+  }
+ ],
+ "diff_mult": {
+  "fire_rate": 1.22,
+  "density": 1.2
+ }
+}

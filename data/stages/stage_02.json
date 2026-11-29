@@ -283,6 +283,11 @@
       "kind": "grenade"
     },
     {
+      "t": 120.0,
+      "type": "convoy",
+      "band": "mid"
+    },
+    {
       "t": 125.0,
       "type": "rifleman",
       "band": "mid",
@@ -290,16 +295,17 @@
       "interval": 0.7
     },
     {
-      "t": 140.0,
-      "type": "convoy",
-      "band": "mid"
-    },
-    {
       "t": 148.0,
       "type": "sniper",
       "world_x": 3620,
       "world_y": 705,
       "scale": 0.5
+    },
+    {
+      "t": 148.0,
+      "type": "tank",
+      "band": "mid",
+      "scale": 0.62
     },
     {
       "t": 155.0,
@@ -624,6 +630,10 @@
         [
           3840,
           812
+        ],
+        [
+          4400,
+          812
         ]
       ]
     },
@@ -779,5 +789,12 @@
         ]
       }
     }
+  },
+  "arena": {
+    "type": "tank",
+    "t": 148.0,
+    "band": "mid",
+    "scale": 0.62,
+    "hold_frac": 0.72
   }
 }

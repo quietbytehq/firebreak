@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c6p0h6imfruec"
-path="res://.godot/imported/coast_gunboat.png-8558125b1af4571c04175f99c89f54b9.ctex"
+uid="uid://d2fte6sectfe"
+path="res://.godot/imported/snowbound_pass.jpg-74dc4627aca6da55d52e3f9c7f79c635.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/vehicles/coast_gunboat.png"
-dest_files=["res://.godot/imported/coast_gunboat.png-8558125b1af4571c04175f99c89f54b9.ctex"]
+source_file="res://assets/backgrounds/snowbound_pass.jpg"
+dest_files=["res://.godot/imported/snowbound_pass.jpg-74dc4627aca6da55d52e3f9c7f79c635.ctex"]
 
 [params]
 

@@ -167,8 +167,8 @@ func _on_event(name: String, d: Dictionary) -> void:
 			var e: Dictionary = d.entity
 			if e.type in ["food", "powerup"]:
 				sparkle(d.pos, Color(0.6, 1, 0.5) if e.type == "food" else Color(1, 0.85, 0.3))
-			elif e.type in ["mg", "truck", "heli", "technical", "convoy", "sniper", "jeep", "speedboat", "pier_gunner", "gunboat", "rusher", "grenadier"] and not d.get("gunner", false):
-				sparks(d.pos, 6)
+			elif e.type in ["mg", "truck", "heli", "technical", "convoy", "sniper", "jeep", "speedboat", "pier_gunner", "gunboat", "rusher", "grenadier", "tank", "snowcat", "gunship", "silo", "turret", "drone", "flamer"] and not d.get("gunner", false):
+				sparks(d.pos, 8 if d.get("armour", false) else 6)
 			else:
 				dust(d.pos, 4, Color(0.5, 0.45, 0.35))
 		"explosion":
@@ -178,7 +178,7 @@ func _on_event(name: String, d: Dictionary) -> void:
 			var from := SpriteArt.muzzle_point(e, Vector2(e.x - sim.camera_x, e.y))
 			var dur := 0.14 + 0.1 * (1.0 - clampf(float(e.scale), 0.0, 1.0))
 			incoming.append({"from": from, "to": d.get("to", Vector2(960, 880)), "life": dur, "max": dur,
-				"hit": d.hit, "mg": e.type in ["mg", "heli", "jeep", "speedboat", "gunboat", "pier_gunner"], "side": float(d.get("side", 0.0)),
+				"hit": d.hit, "mg": e.type in ["mg", "heli", "jeep", "speedboat", "gunboat", "pier_gunner", "turret", "tank", "snowcat", "gunship"], "side": float(d.get("side", 0.0)),
 				"band": str(e.get("band", ""))})
 		"player_hit":
 			hurt = minf(1.0, hurt + 0.45)
@@ -200,6 +200,29 @@ func _on_event(name: String, d: Dictionary) -> void:
 			_on_kill(d)
 		"gunner_down":
 			banner("GUNNER DOWN!", d.pos + Vector2(0, -50), Color(1, 0.85, 0.35), 40, 1.4)
+		"weak_spot":
+			banner("WEAK SPOT!", d.pos + Vector2(0, -50), Color(1.0, 0.6, 0.3), 34, 0.8)
+		"ice_crack":
+			# Cracking ice: white shards and a dark splash ring at his feet.
+			if d.pos.x < -60.0 or d.pos.x > 1980.0:
+				return
+			for i in 10:
+				_add({"p": d.pos + Vector2(randf_range(-30, 30), randf_range(-6, 6)), "v": Vector2(randf_range(-160, 160), randf_range(-200, -60)), "life": 0.7, "max": 0.7, "size": randf_range(5, 11), "col": Color(0.92, 0.97, 1.0, 0.9), "grow": 0.0, "drag": 1.2, "grav": 420.0})
+			banner("THE ICE GIVES WAY", d.pos + Vector2(0, -90), Color(0.8, 0.92, 1.0), 30, 1.2)
+		"flame":
+			var fe: Dictionary = d.entity
+			var at := SpriteArt.muzzle_point(fe, Vector2(fe.x - sim.camera_x, fe.y))
+			for i in 14:
+				_add({"p": at, "v": Vector2(float(fe.facing) * randf_range(200, 520), randf_range(-60, 40)), "life": 0.5, "max": 0.5, "size": randf_range(14, 30), "col": Color(1.0, randf_range(0.45, 0.8), 0.15, 0.85), "grow": 40.0, "drag": 1.4, "grav": -60.0})
+		"boss_down":
+			var be: Dictionary = d.entity
+			var names := {"tank": "TANK DESTROYED!", "snowcat": "SNOWCAT DESTROYED!", "gunship": "GUNSHIP DOWN!", "silo": "LAUNCHER DESTROYED!"}
+			if names.has(str(be.type)):
+				banner(names[str(be.type)], Vector2(960, 330), Color(1.0, 0.7, 0.3), 64, 2.2)
+				shake = maxf(shake, 22.0)
+				var bp := Vector2(be.x - sim.camera_x, be.y - be.size.y * be.scale * 0.5)
+				for i in 4:
+					explosion(bp + Vector2(randf_range(-160, 160) * be.scale, randf_range(-80, 80) * be.scale), 140.0, i == 0)
 		"heli_down":
 			banner("CHOPPER DOWN!", d.pos + Vector2(0, -60), Color(1, 0.7, 0.3), 48, 1.8)
 			shake = maxf(shake, 16.0)
@@ -257,6 +280,14 @@ func _on_kill(d: Dictionary) -> void:
 	elif e.type == "gunboat":
 		banner("GUNBOAT DOWN!", pos + Vector2(0, -90), Color(1.0, 0.7, 0.3), 52, 1.8)
 		shake = maxf(shake, 16.0)
+	elif e.type == "skier":
+		banner("SKIER DOWN", pos + Vector2(0, -90), Color(1.0, 0.82, 0.35), 40, 1.3)
+	elif e.type == "turret":
+		banner("TURRET SILENCED", pos + Vector2(0, -90), Color(1.0, 0.82, 0.35), 44, 1.4)
+	elif e.type == "flamer":
+		banner("FLAMER DOWN", pos + Vector2(0, -90), Color(1.0, 0.75, 0.3), 44, 1.4)
+	elif e.type == "drone":
+		banner("DRONE DOWN", pos + Vector2(0, -60), Color(1.0, 0.82, 0.35), 34, 1.0)
 	streak_gap = 0.0
 	streak += 1
 	if streak == 3:
@@ -369,7 +400,7 @@ func _update_incoming(delta: float) -> void:
 
 func _emit_vehicle_smoke(delta: float) -> void:
 	for e in sim.entities:
-		if not (e.type in ["heli", "technical", "convoy", "jeep", "gunboat"]): continue
+		if not (e.type in ["heli", "technical", "convoy", "jeep", "gunboat", "tank", "snowcat", "gunship"]): continue
 		var pos := Vector2(e.x - sim.camera_x, e.y)
 		if e.state == "crash":
 			if randf() < 0.5: _add({"p": pos + Vector2(randf_range(-40, 40), randf_range(-20, 20)), "v": Vector2(randf_range(-40, 40), randf_range(-120, -40)), "life": 1.2, "max": 1.2, "size": randf_range(28, 44), "col": Color(0.17, 0.15, 0.13, 0.5), "grow": 36.0, "drag": 1.0, "grav": -30.0})
@@ -444,7 +475,7 @@ func _draw_title_card(ci: Node2D, font: Font) -> void:
 
 func _layer_of(e: Dictionary) -> String:
 	if e.type in ["food", "powerup"]: return "pickups"
-	if e.type == "heli": return "sky"
+	if e.type in ["heli", "gunship", "drone"]: return "sky"
 	return str(e.band) if e.band in ["far", "mid", "near"] else "mid"
 
 func _draw() -> void:
@@ -480,15 +511,38 @@ func _draw_layer(ci: Node2D, layer: String) -> void:
 			"convoy": SpriteArt.convoy(ci, e, pos, t)
 			"jeep": SpriteArt.jeep(ci, e, pos, t)
 			"speedboat": SpriteArt.speedboat(ci, e, pos, t)
-			"gunboat": SpriteArt.gunboat(ci, e, pos, t)
+			"gunboat":
+				var dead := []
+				if not e.get("gunner_alive", true): dead.append(sim.gunner_rect(e))
+				if not e.get("gunner2_alive", true): dead.append(sim.gunner2_rect(e))
+				SpriteArt.gunboat(ci, e, pos, t, dead)
 			"pier_gunner": SpriteArt.pier_gunner(ci, e, pos, t)
 			"rusher": SpriteArt.rusher(ci, e, pos, t)
 			"grenadier": SpriteArt.grenadier(ci, e, pos, t)
+			"skier": SpriteArt.skier(ci, e, pos, t)
+			"abseiler": SpriteArt.abseiler(ci, e, pos, t)
+			"turret": SpriteArt.turret(ci, e, pos, t)
+			"flamer": SpriteArt.flamer(ci, e, pos, t)
+			"drone": SpriteArt.drone(ci, e, pos, t)
+			"tank", "snowcat", "gunship", "silo": _draw_boss(ci, e, pos)
 			"truck":
 				Art.tint = Color(1, 1, 1); Art.haze = 0.0
 				Art.begin(ci, pos, e.scale, e.facing, 0.0, e.flash, e.alpha)
 				Art.truck(ci, e, t)
 				Art.end(ci)
+
+func _draw_boss(ci: Node2D, e: Dictionary, pos: Vector2) -> void:
+	var dead := []
+	for p in e.get("parts", []):
+		if not p.alive and p.kind != "weak":
+			dead.append(sim.boss_part_rect(e, p))
+	SpriteArt.boss(ci, e, pos, t, dead)
+	if e.state != "dying":
+		for p in e.get("parts", []):
+			if p.alive:
+				SpriteArt.boss_part_glow(ci, sim.boss_part_rect(e, p), str(p.kind), t, float(e.alpha))
+				if p.kind in ["gunner", "pod"] and float(p.get("burst", 0.0)) > 0.0:
+					SpriteArt.front_flash(ci, sim.boss_part_rect(e, p).get_center(), 22.0, 1.0, int(e.id) + 5)
 
 func _draw_fx() -> void:
 	if sim == null: return
@@ -630,8 +684,16 @@ func _draw_enemy_nades(ci: Node2D) -> void:
 			continue
 		var pos: Vector2 = sim.nade_screen_pos(g)
 		var dest: Vector2 = g.to_screen
+		if float(g.t) < 0.0:
+			continue   # boss projectile still in the launcher
 		var u := clampf(float(g.t) / maxf(0.05, float(g.dur)), 0.0, 1.0)
-		SpriteArt.enemy_grenade(ci, pos, dest, u, 1.0)
+		var kind := str(g.get("kind", ""))
+		if kind in ["shell", "rocket", "missile"]:
+			var back: Dictionary = g.duplicate()
+			back.t = maxf(0.0, float(g.t) - 0.04)
+			SpriteArt.projectile(ci, kind, pos, sim.nade_screen_pos(back) if float(g.t) > 0.04 else pos - Vector2(float(dest.x - pos.x), float(dest.y - pos.y)).normalized(), dest, u, 1.0)
+		else:
+			SpriteArt.enemy_grenade(ci, pos, dest, u, 1.0)
 
 func _draw_radio(ci: Node2D, font: Font) -> void:
 	if dialogue == null or dialogue.text() == "":

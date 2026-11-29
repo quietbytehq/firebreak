@@ -350,6 +350,17 @@ func _on_sim_event(name: String, d: Dictionary) -> void:
 		"gunboat_down":
 			audio.play_first(["explosion", "airstrike_explosion"], -2.0)
 			audio.voice("rayan_that_all_you_got", 20.0)
+		"boss_down":
+			if str(d.entity.type) != "gunboat":
+				audio.play_first(["airstrike_explosion", "explosion"], 0.0)
+				audio.voice("rayan_that_all_you_got", 20.0)
+		"boss_fire":
+			match str(d.get("kind", "")):
+				"shell": audio.play_first(["tank_cannon", "explosion"], -4.0)
+				"rocket", "missile": audio.play_first(["missile_launch", "grenade_throw"], -4.0)
+		"ice_crack": audio.play_first(["ice_crack", "bricks"], -3.0)
+		"flamer_flare": audio.play_first(["flame_burst", "fire"], -12.0, 1.3)
+		"flame": audio.play_first(["flame_burst", "explosion"], -3.0)
 		"spawn":
 			if d.entity.type == "paratrooper": audio.play("parachute_open", -8.0)
 			elif d.entity.type in ["truck", "technical", "convoy"]:
@@ -364,6 +375,14 @@ func _on_sim_event(name: String, d: Dictionary) -> void:
 				audio.play("pier_creak", -12.0)
 			elif d.entity.type == "camel":
 				audio.play("camel", -8.0)
+			elif d.entity.type == "skier":
+				audio.play_first(["ski_swish"], -6.0, randf_range(0.95, 1.05))
+			elif d.entity.type == "abseiler":
+				audio.play_first(["rope_zip"], -8.0, randf_range(0.95, 1.05))
+			elif d.entity.type == "silo":
+				audio.play_first(["silo_servo"], -2.0)
+			elif d.entity.type == "drone" and sim.time - float(get_meta("drone_snd_t", -9.0)) > 2.0:
+				set_meta("drone_snd_t", sim.time); audio.play_first(["drone_buzz"], -8.0)
 			elif d.entity.type == "heli":
 				_say("rayan_chopper_inbound", 0, 20.0, true)
 		"cleared":
@@ -380,7 +399,16 @@ func _update_loops() -> void:
 	var jeep_near := false
 	var boat_near := false
 	var gunboat_near := false
+	var tank_near := false
+	var rotor_boss := false
+	var drones := false
 	for e in sim.entities:
+		if e.type in ["tank", "snowcat"] and e.state != "dying":
+			tank_near = true
+		if e.type == "gunship" and e.state in ["fly", "hover", "strafe"]:
+			rotor_boss = true
+		if e.type == "drone" and e.state != "dying":
+			drones = true
 		if e.type == "heli" and e.state != "crash" and e.get("sx", -999.0) > -300.0 and e.get("sx", 9999.0) < 2220.0:
 			heli_near = true
 		var sx: float = e.x - sim.camera_x
@@ -393,6 +421,11 @@ func _update_loops() -> void:
 			boat_near = true
 		if e.type == "gunboat" and e.state != "dying" and sx > -200.0 and sx < 2120.0:
 			gunboat_near = true
+	if tank_near: audio.loop_on("tank_engine", -8.0)
+	else: audio.loop_off("tank_engine")
+	if drones: audio.loop_on("drone_buzz", -14.0)
+	else: audio.loop_off("drone_buzz")
+	heli_near = heli_near or rotor_boss
 	if heli_near: audio.loop_on("helicopter_rotor", -6.0)
 	else: audio.loop_off("helicopter_rotor")
 	if truck_near: audio.loop_on("truck_dune", -10.0)
@@ -1008,7 +1041,10 @@ func show_result() -> void:
 		if sim.end_reason == "quota":
 			reason = "All enemy forces cleared"
 		elif sim.end_reason == "boss":
-			reason = "The harbour gunboat is sunk"
+			var boss_reason := {"gunboat": "The cannon speedboat is sunk", "tank": "The desert tank is destroyed",
+				"snowcat": "The armoured snowcat is destroyed", "gunship": "The gunship is shot down",
+				"silo": "The missile launcher is destroyed"}
+			reason = str(boss_reason.get(str(sim.stage.get("arena", {}).get("type", "")), "The boss is destroyed"))
 		else:
 			reason = "You held the line until the timer ran out"
 	elif sim.end_reason == "civilians":

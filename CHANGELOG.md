@@ -3,6 +3,36 @@
 All notable changes to Firebreak are listed here. Version numbers follow the
 game's public releases.
 
+## 0.6.0 — 29 November 2026
+
+- Three new stages: 4 Snowbound Pass (quota 140), 5 Mountain Dam (155) and
+  6 Volcanic Island Base (170), each harder than the one before. New art made
+  with Grok Imagine; new music, ambience and effects made with ElevenLabs.
+- Snowbound Pass: ski troopers who cross the screen and fire once, white-camo
+  riflemen who read faint in the blizzard until they fire, riflemen on the
+  frozen lake who sink waist-deep when the ice cracks, woodcutter civilians,
+  and an armoured snowcat boss with two gunners.
+- Mountain Dam: abseilers on ropes, shielded catwalk turrets at three heights,
+  engineer civilians, and a gunship boss whose rocket pods can be shot off and
+  whose rockets can be shot down.
+- Volcanic Island Base: flamethrower troops who flare for 0.6 s before a
+  burst, drone swarms of three, captured-worker civilians, and a missile
+  launcher that rises from its silo; its three glowing cores must all go
+  before it does. Missiles can be shot down. Nobody ever stands on the lava.
+- Stage 2 now ends with a desert tank on the track (the scroll stops until it
+  is destroyed); the convoy is a mid-stage fight. Stage 3's gunboat is
+  replaced by an armed cannon speedboat with a wider surge.
+- Bosses have shootable gunners, pods or cores, a weak hatch, scorch and smoke
+  over destroyed parts, and an air strike only dents them (35% of the hull).
+- Everyone who walks, runs or skis faces the way they move; rushers face their
+  run and only turn to the player once they stop. Per-stage ground maps keep
+  everyone off lava, civilians on land only, wading only in water, and the
+  lake ice only for the cracking-ice event. A new test suite checks facing and
+  placement across all six stages.
+- White sticker outlines at every depth on the new figures. Campaign route
+  reordered: Iron Harbour, Night Market, Blackout City, Honour Gate, Storm
+  Jetty and Ember Yard follow.
+
 ## 0.5.1 — 25 November 2026
 
 - The GLOBAL SCORES link on the title screen opens the public board

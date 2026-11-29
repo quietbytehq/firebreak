@@ -148,6 +148,7 @@ func run() -> void:
 	check(boss_sim.setup(3, 11), "second sim starts Coral Coast")
 	boss_sim.skip_to(140.0)
 	for i in 80:
+		boss_sim.health = boss_sim.max_health
 		boss_sim.step(0.05)
 	var gun := {}
 	for e in boss_sim.entities:
@@ -174,6 +175,7 @@ func run() -> void:
 		check(boss_sim.arena_sink > 0.0, "destroying the gunboat starts the wreck delay")
 		check(boss_sim.state == "playing", "the stage holds during the wreck")
 		for i in 40:
+			boss_sim.health = boss_sim.max_health
 			boss_sim.step(0.05)
 		check(boss_sim.state == "cleared", "stage clears after the gunboat wrecks")
 		check(boss_sim.end_reason == "boss", "clear reason is the boss")

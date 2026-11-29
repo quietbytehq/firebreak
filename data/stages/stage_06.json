@@ -1,0 +1,538 @@
+{
+ "id": "volcanic_base",
+ "number": 6,
+ "name": "Volcanic Island Base",
+ "subtitle": "A missile base under a burning sky",
+ "background": "res://assets/backgrounds/volcanic_base.jpg",
+ "world_width": 3840,
+ "duration": 180,
+ "enemy_quota": 136,
+ "music": "music_volcanic_base",
+ "ambience": "ambience_volcano",
+ "soldier_prefix": "ash_rifleman",
+ "villager_kinds": [
+  "worker_man",
+  "worker_woman"
+ ],
+ "shimmer": 0.25,
+ "light": {
+  "tint": [
+   1.0,
+   0.8,
+   0.72
+  ],
+  "lift": 0.03
+ },
+ "arena": {
+  "type": "silo",
+  "t": 144.0,
+  "band": "mid",
+  "scale": 0.62,
+  "world_x": 3420,
+  "world_y": 722
+ },
+ "scroll": [
+  [
+   0,
+   0
+  ],
+  [
+   36,
+   0
+  ],
+  [
+   52,
+   640
+  ],
+  [
+   86,
+   640
+  ],
+  [
+   108,
+   1400
+  ],
+  [
+   128,
+   1400
+  ],
+  [
+   144,
+   1920
+  ],
+  [
+   180,
+   1920
+  ]
+ ],
+ "bands": {
+  "far": {
+   "scale": 0.28,
+   "damage": 3,
+   "hit_chance": 0.6,
+   "score_mult": 1.5,
+   "zones": [
+    [
+     150,
+     1075,
+     640
+    ],
+    [
+     1590,
+     2410,
+     640
+    ],
+    [
+     3065,
+     3840,
+     620
+    ]
+   ]
+  },
+  "mid": {
+   "scale": 0.46,
+   "damage": 6,
+   "hit_chance": 0.82,
+   "score_mult": 1.2,
+   "zones": [
+    [
+     0,
+     1150,
+     722
+    ],
+    [
+     3080,
+     3840,
+     722
+    ]
+   ]
+  },
+  "near": {
+   "scale": 0.86,
+   "damage": 9,
+   "hit_chance": 0.9,
+   "score_mult": 1.0,
+   "zones": [
+    [
+     0,
+     1220,
+     782
+    ],
+    [
+     3080,
+     3840,
+     782
+    ]
+   ]
+  }
+ },
+ "ground": {
+  "near": {
+   "points": [
+    [
+     0,
+     782
+    ],
+    [
+     3840,
+     782
+    ]
+   ],
+   "spans": [
+    [
+     0,
+     1220
+    ],
+    [
+     3080,
+     3840
+    ]
+   ]
+  },
+  "mid": {
+   "points": [
+    [
+     0,
+     722
+    ],
+    [
+     3840,
+     722
+    ]
+   ],
+   "spans": [
+    [
+     0,
+     1135
+    ],
+    [
+     3085,
+     3840
+    ]
+   ]
+  },
+  "far": {
+   "points": [
+    [
+     150,
+     640
+    ],
+    [
+     1080,
+     640
+    ],
+    [
+     1590,
+     640
+    ],
+    [
+     2410,
+     640
+    ],
+    [
+     3065,
+     620
+    ],
+    [
+     3840,
+     620
+    ]
+   ],
+   "spans": [
+    [
+     150,
+     1075
+    ],
+    [
+     1590,
+     2410
+    ],
+    [
+     3065,
+     3840
+    ]
+   ]
+  }
+ },
+ "roads": {},
+ "lava": {
+  "bands": {
+   "near": {
+    "spans": [
+     [
+      1235,
+      3065
+     ]
+    ]
+   },
+   "mid": {
+    "spans": [
+     [
+      1150,
+      3070
+     ]
+    ]
+   },
+   "far": {
+    "spans": [
+     [
+      1090,
+      1575
+     ],
+     [
+      2425,
+      3050
+     ]
+    ]
+   }
+  }
+ },
+ "ambient": [
+  {
+   "type": "rifleman",
+   "from": 3.0,
+   "until": 999.0,
+   "every": [
+    0.7,
+    1.2
+   ],
+   "max_alive": 10,
+   "bands": {
+    "far": 0.3,
+    "mid": 0.4,
+    "near": 0.3
+   }
+  },
+  {
+   "type": "villager",
+   "from": 8.0,
+   "until": 170.0,
+   "every": [
+    6.0,
+    10.0
+   ],
+   "max_alive": 3,
+   "bands": {
+    "far": 0.4,
+    "mid": 0.6
+   }
+  },
+  {
+   "type": "food",
+   "from": 14.0,
+   "until": 165.0,
+   "every": [
+    16.0,
+    22.0
+   ],
+   "max_alive": 2,
+   "kinds": {
+    "bread": 1.0,
+    "ration": 0.8,
+    "canteen": 1.0,
+    "water": 0.8
+   }
+  },
+  {
+   "type": "powerup",
+   "from": 22.0,
+   "until": 150.0,
+   "every": [
+    19.0,
+    27.0
+   ],
+   "max_alive": 1,
+   "kinds": {
+    "grenade": 0.35,
+    "rapid": 0.2,
+    "spread": 0.15,
+    "cash_small": 0.18,
+    "ammo": 0.12
+   }
+  },
+  {
+   "type": "flamer",
+   "from": 20.0,
+   "until": 160.0,
+   "every": [
+    11.0,
+    16.0
+   ],
+   "max_alive": 1,
+   "bands": {
+    "near": 0.7,
+    "mid": 0.3
+   }
+  },
+  {
+   "type": "drone",
+   "from": 30.0,
+   "until": 160.0,
+   "every": [
+    14.0,
+    20.0
+   ],
+   "max_alive": 3,
+   "group": 3
+  }
+ ],
+ "waves": [
+  {
+   "t": 2.0,
+   "type": "rifleman",
+   "band": "far",
+   "count": 3,
+   "interval": 0.6
+  },
+  {
+   "t": 5.0,
+   "type": "rifleman",
+   "band": "mid",
+   "count": 3,
+   "interval": 0.55
+  },
+  {
+   "t": 10.0,
+   "type": "rifleman",
+   "band": "near",
+   "count": 2,
+   "interval": 0.6
+  },
+  {
+   "t": 14.0,
+   "type": "villager",
+   "band": "mid"
+  },
+  {
+   "t": 18.0,
+   "type": "flamer",
+   "band": "near"
+  },
+  {
+   "t": 22.0,
+   "type": "food",
+   "kind": "canteen"
+  },
+  {
+   "t": 26.0,
+   "type": "rifleman",
+   "band": "mid",
+   "count": 4,
+   "interval": 0.45
+  },
+  {
+   "t": 32.0,
+   "type": "drone",
+   "count": 3,
+   "interval": 0.25,
+   "from": "right"
+  },
+  {
+   "t": 38.0,
+   "type": "rifleman",
+   "band": "far",
+   "count": 4,
+   "interval": 0.5
+  },
+  {
+   "t": 44.0,
+   "type": "rifleman",
+   "band": "far",
+   "count": 3,
+   "interval": 0.5
+  },
+  {
+   "t": 50.0,
+   "type": "villager",
+   "band": "far",
+   "count": 2,
+   "interval": 0.5
+  },
+  {
+   "t": 56.0,
+   "type": "rifleman",
+   "band": "near",
+   "count": 3,
+   "interval": 0.5
+  },
+  {
+   "t": 62.0,
+   "type": "drone",
+   "count": 3,
+   "interval": 0.25,
+   "from": "left"
+  },
+  {
+   "t": 66.0,
+   "type": "powerup",
+   "kind": "grenade"
+  },
+  {
+   "t": 70.0,
+   "type": "rifleman",
+   "band": "far",
+   "count": 4,
+   "interval": 0.45
+  },
+  {
+   "t": 76.0,
+   "type": "flamer",
+   "band": "near"
+  },
+  {
+   "t": 82.0,
+   "type": "heli",
+   "band": "sky"
+  },
+  {
+   "t": 90.0,
+   "type": "rifleman",
+   "band": "near",
+   "count": 3,
+   "interval": 0.5
+  },
+  {
+   "t": 96.0,
+   "type": "drone",
+   "count": 3,
+   "interval": 0.25,
+   "from": "right"
+  },
+  {
+   "t": 102.0,
+   "type": "rifleman",
+   "band": "far",
+   "count": 4,
+   "interval": 0.45
+  },
+  {
+   "t": 110.0,
+   "type": "flamer",
+   "band": "mid"
+  },
+  {
+   "t": 114.0,
+   "type": "food",
+   "kind": "ration"
+  },
+  {
+   "t": 118.0,
+   "type": "flamer",
+   "band": "near"
+  },
+  {
+   "t": 124.0,
+   "type": "rifleman",
+   "band": "mid",
+   "count": 4,
+   "interval": 0.45
+  },
+  {
+   "t": 130.0,
+   "type": "drone",
+   "count": 3,
+   "interval": 0.25,
+   "from": "left"
+  },
+  {
+   "t": 136.0,
+   "type": "rifleman",
+   "band": "near",
+   "count": 3,
+   "interval": 0.5
+  },
+  {
+   "t": 144.0,
+   "type": "silo",
+   "band": "mid"
+  },
+  {
+   "t": 150.0,
+   "type": "drone",
+   "count": 3,
+   "interval": 0.3,
+   "from": "right"
+  },
+  {
+   "t": 156.0,
+   "type": "rifleman",
+   "band": "mid",
+   "count": 3,
+   "interval": 0.45
+  },
+  {
+   "t": 160.0,
+   "type": "powerup",
+   "kind": "ammo"
+  },
+  {
+   "t": 168.0,
+   "type": "flamer",
+   "band": "near"
+  }
+ ],
+ "diff_mult": {
+  "fire_rate": 1.4,
+  "density": 1.3
+ }
+}

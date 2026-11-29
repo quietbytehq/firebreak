@@ -45,20 +45,20 @@ carries across the campaign (that work lives with the scoreboard).
 
 1. **River Village** — A jungle river town at golden hour. The first
    staging post. (Playable now.)
-2. **Dune Sea** — Open desert and rock canyons. Convoys crossing the sand.
-   (Concept approved, not built.)
+2. **Dune Sea** — Open desert and rock canyons. Convoys crossing the sand, and a
+   desert tank at the end. (Playable.)
 3. **Coral Coast** — A Caribbean bay at golden hour. Gangs on speedboats,
-   piers and jeeps; civilians on the beach. (Concept approved, not built.)
-4. **Iron Harbour** — A rusted industrial port in dirty weather. Cranes,
+   piers and jeeps; civilians on the beach; a cannon speedboat at the end. (Playable.)
+4. **Snowbound Pass** — A mountain lodge and a frozen lake in a blizzard.
+   Ski troopers, white-camouflage riflemen and a snowcat on the plaza. (Playable.)
+5. **Mountain Dam** — A concrete dam over a roaring spillway. Catwalk
+   turrets, abseilers on ropes and a gunship over the yard. (Playable.)
+6. **Volcanic Island Base** — A missile base on a burning island at night.
+   Flamethrower troops, drone swarms and a launcher rising from its silo. (Playable.)
+7. **Iron Harbour** — A rusted industrial port in dirty weather. Cranes,
    freighters and warehouses.
-5. **Night Market** — A dense old city after dark. Alleys, rooftops and
-   lantern-lit stalls. Watch the civilians.
-6. **High Pass** — A snowy mountain border. Switchbacks, a stone fort,
-   a cableway.
-7. **Broken Dam** — A flood-plain below a cracked dam. Catwalks, sluice
-   gates and rushing water.
-8. **Red Quarry** — An open-pit mine. Terraces, trucks and a processing
-   shed.
+8. **Night Market** — A dense old city after dark. Alleys, rooftops and
+   lantern-lit stalls.
 9. **Blackout City** — A darkened coastal capital. Street grids, a
    blacked-out palace, tracer fire in the sky.
 10. **Honour Gate** — The battle that earns the award: holding the

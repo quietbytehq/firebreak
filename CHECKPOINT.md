@@ -1,3 +1,26 @@
+# CHECKPOINT — Firebreak 0.6.0
+
+Updated: 2026-11-29 (PKT, UTC+5). Built on the box in a git clone of laptop main fdb4297
+(the laptop was offline). Committed there as QuietByte with local annotated tag v0.6.0;
+nothing pushed. The laptop still needs the commit fetched from a git bundle, its tests run,
+and then the owner pushes `main` and `v0.6.0`.
+
+## Phases
+1. Stage 2 desert tank arena (t148, stops the scroll) and Stage 3 cannon speedboat (type stays gunboat, wider weave, old coast_gunboat art in `_to_delete/`) — done.
+2. Stage 4 Snowbound Pass (quota 140): skiers, snow-camo riflemen, cracking-ice riflemen (ice used only for that event), woodcutter civilians, snowcat boss — done.
+3. Stage 5 Mountain Dam (quota 155): abseilers, catwalk turrets, engineers, gunship with shootable pods and rockets — done.
+4. Stage 6 Volcanic Island Base (quota 170): flamers, drone threes, captured workers, rising missile silo with three cores; lava spans re-digitised after the screenshot review (the middle of the stage is lava in the near and mid bands; only the far rock shelf is walkable there) — done.
+5. `tests/test_stages_060.gd`: facing vs painted direction for every walker, and placement (no lava, civilians on land, wading only in water, ice only for ice riflemen) on all 6 stages, plus bosses — done (837 checks, 0 failures).
+6. ElevenLabs audio: 3 music, 3 ambiences, tank/drone loops, 7 effects; loudnormed, credited in NOTICE — done. The music was generated without the instrumental flag; listen for vocals.
+7. Version 0.6.0 (project.godot, snapcraft version + .deb + six-stage text), CHANGELOG, README, HANDOFF, STORY — done.
+8. Full `tools/test.sh` on the box: 31 suites, 2,873 checks, 0 failures. Shots in `/workspace/firebreak_shots/v060/` (PNG + JPG) reviewed — done. Review fixes: Stage 6 lava/ground maps corrected, rushers (Coral Coast art) removed from Stages 4 and 6, ice-crack callout only when on screen, review script clears the callout backlog and hurt vignette before each shot.
+
+## Changed files (for syncing)
+Modified: CHANGELOG.md, CHECKPOINT.md, HANDOFF.md, NOTICE, README.md, project.godot, snap/snapcraft.yaml, story/STORY.md, data/campaign.json, data/dialogue.json, data/stages/stage_02.json, scripts/{dialogue,main,sprite_art,sprite_meta,stage_data,stage_ground,stage_sim,stage_view}.gd, tests/{test_coral_coast,test_online,test_stage_data,test_story}.gd.
+Added: data/stages/stage_04/05/06.json, assets/backgrounds (3 panoramas), assets/sprites/units (0.6.0 figures), assets/sprites/vehicles (5 bosses), assets/audio (15 oggs), tests/test_stages_060.gd, tools/shot_v060.gd, tools/dev/smoke_060.gd (+ .import/.uid files).
+Moved to `_to_delete/`: assets/sprites/vehicles/coast_gunboat.png (+ .import).
+
+---
 # CHECKPOINT — Firebreak 0.5.1
 
 Updated: 2026-11-25 (PKT, UTC+5)

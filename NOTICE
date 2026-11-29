@@ -12,7 +12,9 @@ explosion, technical and convoy sprites (assets/sprites/vehicles/), the title ar
 (assets/ui/weapons/, added in 0.3.0), the first-person weapon views held in Rayan's
 arms (assets/sprites/fp/, added in 0.3.1) and the app icon were
 created for this project with AI image generation and then cut out and edited for
-the game. They are included for use within Firebreak. The truck is still drawn in
+the game. The 0.6.0 backgrounds (snowbound_pass.jpg, mountain_dam.jpg,
+volcanic_base.jpg), the stage 4-6 soldiers, civilians and enemies, and the boss
+vehicles (boss_*.png) were made the same way with Grok Imagine. They are included for use within Firebreak. The truck is still drawn in
 code. All soldiers and vehicles are generic, with no flags or insignia. Weapon names
 (for example "Viper 9" or "Hammer RPG") and weapon icons are original to Firebreak, carry
 no maker's names, logos or markings, and are not endorsed by any manufacturer. No existing
@@ -95,6 +97,20 @@ apart from that.
 
 The Freesound items were taken from each listing's HQ preview (a full original
 download on that site needs an account). Durations match the listings.
+
+STAGES 4-6 MUSIC, AMBIENCE AND EFFECTS (0.6.0, ElevenLabs)
+Generated for Firebreak with ElevenLabs and covered by the MUSIC and SOUND EFFECTS
+terms above (same plan notes apply). Loudness-normalised (about -16 LUFS for music
+and effects, about -20 LUFS for ambience and engine loops), loop seams crossfaded,
+converted to Ogg Vorbis.
+
+- assets/audio/music_snowbound_pass.ogg, music_mountain_dam.ogg,
+  music_volcanic_base.ogg — ElevenLabs Music (eleven_music_v2_5).
+- assets/audio/ambience_snow.ogg, ambience_dam.ogg, ambience_volcano.ogg,
+  tank_engine.ogg, drone_buzz.ogg — ElevenLabs Sound Effects (eleven_text_to_sound_v3).
+- assets/audio/ski_swish.ogg, ice_crack.ogg, rope_zip.ogg, flame_burst.ogg,
+  missile_launch.ogg, silo_servo.ogg, tank_cannon.ogg — ElevenLabs Sound Effects
+  (eleven_text_to_sound_v2).
 
 TYPEFACE
 The compact display font is Barlow Condensed, Copyright 2017 The Barlow Project

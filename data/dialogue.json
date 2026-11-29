@@ -3,7 +3,10 @@
     "stage_start": {
       "1": "Village is hot. Watch the river line.",
       "2": "Noon glare. Keep your eyes on the dunes.",
-      "3": "Bay's crowded. Boats, pier, and the town."
+      "3": "Bay's crowded. Boats, pier, and the town.",
+      "4": "Whiteout up here. Watch the snow for movement.",
+      "5": "Big wall, lots of angles. Eyes up on the catwalks.",
+      "6": "Lava on both sides. Keep your shots tight."
     },
     "low_health": [
       "I'm hit — still in this.",
@@ -16,10 +19,18 @@
       "Hold it. Not them."
     ],
     "boss_appears": {
-      "3": "Gunboat in the harbour. Take it down."
+      "3": "Cannon boat in the harbour. Drop the crew first.",
+      "2": "Tank on the track. Hit the gunner, then the hatch.",
+      "4": "Snowcat on the plaza. Two gunners on it.",
+      "5": "Gunship off the wall. Shoot the rocket pods.",
+      "6": "Silo's opening. Hit the three glowing cores."
     },
     "boss_down": {
-      "3": "She's going under. Bay is ours."
+      "3": "She's going under. Bay is ours.",
+      "2": "Tank's burning. Road's clear.",
+      "4": "Snowcat's done. Pass is open.",
+      "5": "Gunship down. The dam is ours.",
+      "6": "Launcher's gone. That's the base."
     },
     "low_ammo": [
       "Running dry. Find a drop.",
@@ -38,28 +49,110 @@
     ],
     "2": [
       "Command: Dune stretch is wide open. Watch the heat haze.",
-      "Command: Convoy may cut the road. Stay sharp.",
+      "Command: Armour may cut the road. Stay sharp.",
       "Command: Locals on the sand. Do not fire on them."
     ],
     "3": [
       "Command: Coral Coast is a crossfire. Boats and the pier.",
       "Command: Town's still occupied. Watch the boardwalk.",
       "Command: Gunboat's the prize. Don't rush the harbour dry."
+    ],
+    "4": [
+      "Command: Snowbound Pass is socked in. Some of them wear white.",
+      "Command: Ski troops on the road. They move fast.",
+      "Command: Woodcutters in the area. Hold fire on them."
+    ],
+    "5": [
+      "Command: Mountain Dam. Expect fire from the catwalks.",
+      "Command: Ropes on the wall. They'll come down on you.",
+      "Command: Engineers are on our side. Keep them safe."
+    ],
+    "6": [
+      "Command: Volcanic base. Nobody crosses that lava.",
+      "Command: Flamers coming. Drop them before they close.",
+      "Command: Captured workers in the yard. Do not hit them."
     ]
   },
   "story": {
     "1": [
-      {"t": 18, "text": "Command: Clear the village and push inland."},
-      {"t": 95, "text": "Rayan: They're falling back. Keep the pressure."}
+      {
+        "t": 18,
+        "text": "Command: Clear the village and push inland."
+      },
+      {
+        "t": 95,
+        "text": "Rayan: They're falling back. Keep the pressure."
+      }
     ],
     "2": [
-      {"t": 22, "text": "Command: Noon sun, long shots. Don't get pinned."},
-      {"t": 100, "text": "Rayan: Desert's thinning out. Almost through."}
+      {
+        "t": 22,
+        "text": "Command: Noon sun, long shots. Don't get pinned."
+      },
+      {
+        "t": 100,
+        "text": "Rayan: Desert's thinning out. Almost through."
+      },
+      {
+        "t": 146,
+        "text": "Command: Tank on the track ahead. Stop it there."
+      }
     ],
     "3": [
-      {"t": 16, "text": "Command: Sweep the beach, then the town."},
-      {"t": 70, "text": "Rayan: Pier's a nest. I'll pick them off."},
-      {"t": 138, "text": "Command: Harbour's ahead. That's the gunboat."}
+      {
+        "t": 16,
+        "text": "Command: Sweep the beach, then the town."
+      },
+      {
+        "t": 70,
+        "text": "Rayan: Pier's a nest. I'll pick them off."
+      },
+      {
+        "t": 138,
+        "text": "Command: Harbour's ahead. That's the gunboat."
+      }
+    ],
+    "4": [
+      {
+        "t": 16,
+        "text": "Command: The lake is thin. Watch them when it cracks."
+      },
+      {
+        "t": 80,
+        "text": "Rayan: Skis on the road. Lead your shots."
+      },
+      {
+        "t": 140,
+        "text": "Command: Plaza ahead. That engine noise is armour."
+      }
+    ],
+    "5": [
+      {
+        "t": 16,
+        "text": "Command: Take the yard, then the catwalks."
+      },
+      {
+        "t": 74,
+        "text": "Rayan: More ropes coming down. Watch the wall."
+      },
+      {
+        "t": 140,
+        "text": "Command: Rotor noise over the dam. Gunship inbound."
+      }
+    ],
+    "6": [
+      {
+        "t": 16,
+        "text": "Command: Push through the gate. Workers first, then the base."
+      },
+      {
+        "t": 76,
+        "text": "Rayan: Drones in threes. Don't let them dive."
+      },
+      {
+        "t": 140,
+        "text": "Command: Silo door's moving. Hit it before it launches."
+      }
     ]
   }
 }

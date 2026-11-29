@@ -94,6 +94,8 @@ func run() -> void:
 	check(str(main.sim.stage.get("id", "")) == "dune_sea", "the run continues into Dune Sea")
 	check(main.hud.run_base == first, "HUD shows earlier stages under the current stage score")
 	main.sim.kills = main.sim.quota
+	# 0.6.0: Dune Sea ends with the tank arena, so the boss must be down too.
+	main.sim.arena_sink = 0.01
 	main.sim.step(0.016)
 	main.show_result()
 	check(main.run_score == first + main.sim.score and main.run_score > first, "the next stage is added to the campaign total")
