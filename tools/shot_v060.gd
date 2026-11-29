@@ -32,6 +32,11 @@ func quiet(main: Node) -> void:
 		main.view.hurt = 0.0
 		main.view.blood = 0.0
 		main.view.screen_flash = 0.0
+		# Red edge bars and lower chevron are the incoming-hit side markers
+		# (StageView.hit_marks); review shots leave them out.
+		main.view.qa_hide_hit_marks = true
+		main.view.hit_marks.clear()
+		main.view.incoming.clear()
 	if main.dialogue:
 		main.dialogue.current = {}
 		main.dialogue.queue.clear()
@@ -65,6 +70,8 @@ func run() -> void:
 	await frames(10)
 	main.settings.fullscreen = false
 	main.settings.airstrike_hint_seen = true
+	if main.view:
+		main.view.qa_hide_hit_marks = true
 	var plan := {
 		1: [60.0], 2: [70.0], 3: [40.0, 100.0],
 		4: [14.5, 60.0, 115.0], 5: [45.0, 100.0], 6: [30.0, 80.0, 120.0],

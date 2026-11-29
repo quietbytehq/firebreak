@@ -105,7 +105,8 @@ and effects, about -20 LUFS for ambience and engine loops), loop seams crossfade
 converted to Ogg Vorbis.
 
 - assets/audio/music_snowbound_pass.ogg, music_mountain_dam.ogg,
-  music_volcanic_base.ogg — ElevenLabs Music (eleven_music_v2_5).
+  music_volcanic_base.ogg — ElevenLabs Music (eleven_music_v2_5), generated
+  instrumental-only (no vocals or lyrics).
 - assets/audio/ambience_snow.ogg, ambience_dam.ogg, ambience_volcano.ogg,
   tank_engine.ogg, drone_buzz.ogg — ElevenLabs Sound Effects (eleven_text_to_sound_v3).
 - assets/audio/ski_swish.ogg, ice_crack.ogg, rope_zip.ogg, flame_burst.ogg,

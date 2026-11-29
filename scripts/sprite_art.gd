@@ -188,6 +188,16 @@ static func ripple(ci: CanvasItem, pos: Vector2, scale: float, alpha: float, t: 
 	ci.draw_arc(Vector2.ZERO, rx, 0.0, TAU, 28, Color(0.55, 0.78, 0.85, 0.35 * alpha), 3.0)
 	ci.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
+## Foam band drawn over the waist cut so a wader reads as standing in the
+## water, not as a half figure floating on it (small far figures most of all).
+static func waterline(ci: CanvasItem, pos: Vector2, scale: float, alpha: float, t: float, id: int) -> void:
+	var rx := maxf(30.0 * scale, 9.0)
+	var sway := sin(t * 3.1 + float(id)) * 0.08
+	ci.draw_set_transform(pos, 0.0, Vector2(1.0 + sway, 0.2))
+	ci.draw_circle(Vector2.ZERO, rx, Color(0.6, 0.8, 0.84, 0.6 * alpha))
+	ci.draw_circle(Vector2.ZERO, rx * 0.72, Color(0.86, 0.95, 0.97, 0.55 * alpha))
+	ci.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+
 ## True when this figure should be drawn waist-deep, clipped at the waterline.
 static func is_wading(e: Dictionary) -> bool:
 	return bool(e.get("wading", false)) and e.state != "dying"
@@ -347,6 +357,7 @@ static func soldier(ci: CanvasItem, e: Dictionary, pos: Vector2, t: float) -> vo
 		var wet: float = float(e.get("submerge", 0.48))
 		ripple(ci, pos, k, e.alpha, t, int(e.get("id", 0)))
 		draw_sticker(ci, frame, pos, k, f, mod, 1.0 - wet, boost)
+		waterline(ci, pos, k, e.alpha, t, int(e.get("id", 0)))
 	else:
 		shadow(ci, pos, 60.0 * k, e.alpha * float(e.rise))
 		if e.state in ["rise", "duck"] or e.rise < 1.0:
@@ -426,6 +437,7 @@ static func villager(ci: CanvasItem, e: Dictionary, pos: Vector2, t: float) -> v
 		var wet: float = float(e.get("submerge", 0.48))
 		ripple(ci, pos, k, e.alpha, t, int(e.get("id", 0)))
 		draw_rising(ci, frame, pos, k, villager_flip(e), flash_mod(e), 1.0 - wet)
+		waterline(ci, pos, k, e.alpha, t, int(e.get("id", 0)))
 	else:
 		shadow(ci, pos, 50.0 * k, e.alpha)
 		draw(ci, frame, pos, k, villager_flip(e), flash_mod(e))
@@ -563,6 +575,7 @@ static func rusher(ci: CanvasItem, e: Dictionary, pos: Vector2, t: float) -> voi
 		shadow(ci, pos, 110.0 * k, 0.28 * e.alpha)
 	if frac < 1.0:
 		draw_rising(ci, frame, feet, k, front_flip(e), flash_mod(e), frac)
+		waterline(ci, pos, k, e.alpha, t, int(e.get("id", 0)))
 	else:
 		draw(ci, frame, feet, k, front_flip(e), flash_mod(e))
 

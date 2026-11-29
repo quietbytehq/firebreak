@@ -3,9 +3,11 @@
 <img src="assets/logo/firebreak-256.png" alt="Firebreak icon" width="128" height="128">
 
 An Operation Wolf-style gallery shooter for Linux by QuietByte. Hold your position as the
-battlefield pans slowly across a jungle river village at dusk, a high-noon desert, and a
-Caribbean bay at golden hour: shoot riflemen, machine-gun nests, camel scouts, convoys,
-speedboats and a harbour gunboat, spare the civilians, and shoot falling food and supplies.
+battlefield pans slowly across a jungle river village at dusk, a high-noon desert, a
+Caribbean bay at golden hour, a snowbound mountain pass, a great dam and a volcanic island
+base: shoot riflemen, machine-gun nests, ski troops, abseilers, flamethrower troops and drones,
+take down a tank, a cannon speedboat, a snowcat, a gunship and a missile silo, spare the
+civilians, and shoot falling food and supplies.
 
 **Version 0.6.0 — early development build.** Stages 1 to 6 of a planned twelve (River Village,
 Dune Sea, Coral Coast, Snowbound Pass, Mountain Dam and Volcanic Island Base), with painted

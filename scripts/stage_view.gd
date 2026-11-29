@@ -65,6 +65,8 @@ var tracers: Array = []
 var incoming: Array = []
 ## Red edge markers showing which side a hit came from.
 var hit_marks: Array = []
+## Review captures only: skip drawing the hit-side markers.
+var qa_hide_hit_marks := false
 var flashes: Array = []
 var blasts: Array = []
 var rings: Array = []
@@ -278,7 +280,7 @@ func _on_kill(d: Dictionary) -> void:
 	elif e.type == "grenadier":
 		banner("GRENADIER DOWN", pos + Vector2(0, -90), Color(1.0, 0.82, 0.35), 40, 1.3)
 	elif e.type == "gunboat":
-		banner("GUNBOAT DOWN!", pos + Vector2(0, -90), Color(1.0, 0.7, 0.3), 52, 1.8)
+		banner("SPEEDBOAT SUNK!", pos + Vector2(0, -90), Color(1.0, 0.7, 0.3), 52, 1.8)
 		shake = maxf(shake, 16.0)
 	elif e.type == "skier":
 		banner("SKIER DOWN", pos + Vector2(0, -90), Color(1.0, 0.82, 0.35), 40, 1.3)
@@ -661,6 +663,7 @@ func _draw_incoming(ci: Node2D, _near_only: bool = false) -> void:
 		ci.draw_line(tail, head, Color(1.0, 0.93, 0.7, 0.9), w)
 		ci.draw_texture_rect(soft, Rect2(head - Vector2(w, w) * 2.0, Vector2(w, w) * 4.0), false, Color(1, 0.9, 0.6, 0.8))
 	for m in hit_marks:
+		if qa_hide_hit_marks: break
 		var a: float = m.life / m.max
 		var side: float = m.side
 		# Chevron at the lower edge, slid toward the side the shot came from.

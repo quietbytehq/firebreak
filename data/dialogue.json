@@ -55,7 +55,7 @@
     "3": [
       "Command: Coral Coast is a crossfire. Boats and the pier.",
       "Command: Town's still occupied. Watch the boardwalk.",
-      "Command: Gunboat's the prize. Don't rush the harbour dry."
+      "Command: The cannon speedboat's the prize. Don't rush the harbour dry."
     ],
     "4": [
       "Command: Snowbound Pass is socked in. Some of them wear white.",
@@ -109,7 +109,7 @@
       },
       {
         "t": 138,
-        "text": "Command: Harbour's ahead. That's the gunboat."
+        "text": "Command: Harbour's ahead. That's the cannon speedboat."
       }
     ],
     "4": [

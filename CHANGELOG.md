@@ -29,6 +29,9 @@ game's public releases.
   everyone off lava, civilians on land only, wading only in water, and the
   lake ice only for the cracking-ice event. A new test suite checks facing and
   placement across all six stages.
+- Coral Coast radio, callouts and the kill banner now name the cannon speedboat
+  ("SPEEDBOAT SUNK!"). Waders get a foam band at the waterline so small far
+  figures read as standing in the sea, not floating on it.
 - White sticker outlines at every depth on the new figures. Campaign route
   reordered: Iron Harbour, Night Market, Blackout City, Honour Gate, Storm
   Jetty and Ember Yard follow.
