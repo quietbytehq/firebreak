@@ -1,19 +1,22 @@
 name: firebreak-game
 title: Firebreak
 base: core24
-version: "0.6.0"
-summary: Operation Wolf-style gallery shooter across six stages, from jungle to volcano
+version: "0.7.0"
+summary: Operation Wolf-style gallery shooter across nine stages, from jungle to harbour
 description: |
   Firebreak is an Operation Wolf-style gallery shooter by QuietByte. Aim with
-  the mouse or a gamepad as the battlefield pans across six stages: a jungle
+  the mouse or a gamepad as the battlefield pans across nine stages: a jungle
   river village, a high-noon desert, a Caribbean bay, a snowbound mountain pass,
-  a concrete mountain dam and a volcanic island base. Shoot riflemen, ski
-  troopers, abseilers, flamethrower troops and drone swarms, spare the
-  civilians, and shoot falling supplies for health, ammunition and upgrades.
-  Each stage from the desert on ends with a boss: a tank, a cannon speedboat,
-  an armoured snowcat, a gunship and a missile launcher. Call in air strikes.
-  Version 0.6.0 is an early development build (stages 1 to 6 of a planned
-  twelve) with a global top 100 at firebreak.quietbytehq.uk.
+  a concrete mountain dam, a volcanic island base, a ruined city at night, a
+  canyon airfield and a rain-soaked industrial harbour. Shoot riflemen, ski
+  troopers, abseilers, flamethrower troops, drone swarms, snipers, RPG teams,
+  paratroopers and forklift rammers, spare the civilians, and shoot falling
+  supplies for health, ammunition and upgrades. Each stage from the desert on
+  ends with a boss, from a tank and a gunship to a missile launcher, a cargo
+  plane and a patrol cutter. Call in air strikes.
+  Version 0.7.0 is an early development build (stages 1 to 9 of a planned
+  twelve) with a global top 100 at firebreak.quietbytehq.uk. The title screen
+  says when a newer release is out (snaps also update automatically).
   Mouse, keyboard and mapped gamepad controls. Linux x86-64, OpenGL 3.3
   required.
   For gamepads, enable controller access with:
@@ -43,7 +46,7 @@ apps:
 parts:
   firebreak-game:
     plugin: dump
-    source: dist/firebreak_0.6.0_amd64.deb
+    source: dist/firebreak_0.7.0_amd64.deb
     override-build: |
       craftctl default
       sed -i 's|^Icon=.*|Icon=${SNAP}/usr/share/icons/hicolor/512x512/apps/firebreak.png|' \

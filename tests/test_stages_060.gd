@@ -1,7 +1,8 @@
 extends SceneTree
 ## 0.6.0: stages 4-6, arena bosses on stages 2-6, nobody walks backwards and
 ## nobody walks or stands on lava, in water (civilians) or on the lake ice
-## (except the cracking-ice riflemen), across all six stages.
+## (except the cracking-ice riflemen). 0.7.0 runs the same facing and
+## placement checks across all nine stages; Iron Harbour has no waders.
 const StageSim := preload("res://scripts/stage_sim.gd")
 const StageData := preload("res://scripts/stage_data.gd")
 const Ground := preload("res://scripts/stage_ground.gd")
@@ -23,13 +24,16 @@ const PAINTED := {
 	"coast_rusher_charge": -1.0,   # front pose turned to the viewer's left
 	"snow_skier": 1.0, "ash_flamer_walk": 1.0, "dune_camel": 1.0,
 	"dune_technical": 1.0, "dune_convoy": 1.0, "coast_jeep": 1.0, "coast_speedboat": 1.0,
+	# 0.7.0
+	"city_man_walk_01": 1.0, "city_woman_walk_01": 1.0, "crew_man_walk_01": 1.0, "crew_woman_walk_01": 1.0,
+	"dock_man_walk_01": 1.0, "dock_woman_walk_01": 1.0, "air_buggy": 1.0, "dock_forklift": 1.0,
 }
-const WALKERS := ["villager", "rusher", "skier", "flamer", "camel", "technical", "convoy", "jeep", "speedboat"]
-const GROUND_FIGURES := ["villager", "rifleman", "rusher", "skier", "flamer", "mg", "sniper", "grenadier", "pier_gunner", "turret", "abseiler", "paratrooper"]
+const WALKERS := ["villager", "rusher", "skier", "flamer", "camel", "technical", "convoy", "jeep", "speedboat", "forklift"]
+const GROUND_FIGURES := ["villager", "rifleman", "rusher", "skier", "flamer", "mg", "sniper", "grenadier", "pier_gunner", "turret", "abseiler", "paratrooper", "rpg"]
 
 func run() -> void:
 	_stages_load()
-	for n in [1, 2, 3, 4, 5, 6]:
+	for n in [1, 2, 3, 4, 5, 6, 7, 8, 9]:
 		for seed in [3, 9]:
 			_walk_and_place(n, seed)
 	_camo_and_ice()
@@ -43,7 +47,7 @@ func run() -> void:
 
 func _stages_load() -> void:
 	var quotas := []
-	for n in [1, 2, 3, 4, 5, 6]:
+	for n in [1, 2, 3, 4, 5, 6, 7, 8, 9]:
 		var s := StageData.load_stage(n)
 		check(not s.is_empty(), "stage %d loads" % n)
 		check(StageData.validate(s).is_empty(), "stage %d validates %s" % [n, str(StageData.validate(s))])
@@ -53,8 +57,12 @@ func _stages_load() -> void:
 	check(absi(quotas[3] - 140) <= 1, "Snowbound Pass quota about 140 (got %d)" % quotas[3])
 	check(absi(quotas[4] - 155) <= 1, "Mountain Dam quota about 155 (got %d)" % quotas[4])
 	check(absi(quotas[5] - 170) <= 1, "Volcanic Island Base quota about 170 (got %d)" % quotas[5])
-	check(quotas[2] < quotas[3] and quotas[3] < quotas[4] and quotas[4] < quotas[5], "quotas rise stage by stage")
-	for n in [2, 3, 4, 5, 6]:
+	check(absi(quotas[6] - 185) <= 1, "Night City Ruins quota about 185 (got %d)" % quotas[6])
+	check(absi(quotas[7] - 200) <= 1, "Canyon Airfield quota about 200 (got %d)" % quotas[7])
+	check(absi(quotas[8] - 215) <= 1, "Iron Harbour quota about 215 (got %d)" % quotas[8])
+	for i in range(2, 8):
+		check(quotas[i] < quotas[i + 1], "quota rises from stage %d to %d" % [i + 1, i + 2])
+	for n in [2, 3, 4, 5, 6, 7, 8, 9]:
 		var s2 := StageData.load_stage(n)
 		check(str(s2.get("arena", {}).get("type", "")) in StageSim.BOSS_TYPES, "stage %d has an arena boss" % n)
 	check(str(StageData.load_stage(2).arena.type) == "tank", "Dune Sea ends with the desert tank")
@@ -76,6 +84,7 @@ func _walk_and_place(n: int, seed: int) -> void:
 	var bad_wade := []
 	var bad_ice := []
 	var bad_ground := []
+	var bad_water := []
 	var ice_band := str(Ground.ice_section(s).get("band", ""))
 	var dt := 1.0 / 30.0
 	var t := 0.0
@@ -130,6 +139,12 @@ func _walk_and_place(n: int, seed: int) -> void:
 					bad_civ.append("villager wading x=%.0f" % float(e.x))
 				if band == ice_band and Ground.on_ice(s, float(e.x)):
 					bad_civ.append("villager on ice x=%.0f" % float(e.x))
+			# Planted snipers (window sills, rooftops, crane beams) stand above the
+			# map, not on the waterline under it.
+			if typ in GROUND_FIGURES and not e.get("wading", false) and int(e.get("spot", -1)) < 0 and Ground.in_water(s, band, float(e.x), typ) and float(e.alpha) >= 0.99:
+				bad_water.append("%s %s standing in water x=%.0f t=%.1f" % [typ, band, float(e.x), sim.time])
+			if n == 9 and e.get("wading", false):
+				bad_wade.append("%s wading in Iron Harbour x=%.0f" % [typ, float(e.x)])
 			if e.get("wading", false) and not e.get("on_ice", false):
 				if not Ground.water_under_or_behind(s, band, float(e.x), typ):
 					bad_wade.append("%s wading on dry ground x=%.0f" % [typ, float(e.x)])
@@ -146,11 +161,16 @@ func _walk_and_place(n: int, seed: int) -> void:
 	check(bad_wade.is_empty(), tag + ": wading only in water " + str(bad_wade.slice(0, 4)))
 	check(bad_ice.is_empty(), tag + ": ice only for the ice event " + str(bad_ice.slice(0, 4)))
 	check(bad_ground.is_empty(), tag + ": walkers stay on their ground " + str(bad_ground.slice(0, 4)))
+	check(bad_water.is_empty(), tag + ": nobody stands in water " + str(bad_water.slice(0, 4)))
 	check(int(walked.get("villager", 0)) > 0, tag + ": civilians actually walked")
 	if n == 4:
 		check(int(walked.get("skier", 0)) > 0, tag + ": skiers actually skied")
 	if n == 6:
 		check(int(walked.get("flamer", 0)) > 0, tag + ": flamers actually walked")
+	if n == 8:
+		check(int(walked.get("jeep", 0)) > 0, tag + ": buggies actually drove")
+	if n == 9:
+		check(int(walked.get("forklift", 0)) > 0, tag + ": forklifts actually drove")
 	check(sim.state == "cleared", tag + ": stage clears (boss beaten), got " + str(sim.state))
 
 func _camo_and_ice() -> void:
@@ -179,7 +199,7 @@ func _camo_and_ice() -> void:
 		check(ice.get("wading", false) and float(ice.submerge) > 0.4, "he sinks waist-deep through the crack")
 
 func _bosses() -> void:
-	for n in [2, 3, 4, 5, 6]:
+	for n in [2, 3, 4, 5, 6, 7, 8, 9]:
 		var sim = StageSim.new()
 		sim.setup(n, 2)
 		sim.stage.ambient = []; sim.stage.waves = []
@@ -263,7 +283,7 @@ func _gunboat_art() -> void:
 func _civilian_maps() -> void:
 	# Lava spans never overlap any band's ground spans; water spans never
 	# overlap land on the same band (civilians only use land).
-	for n in [4, 5, 6]:
+	for n in [4, 5, 6, 7, 8, 9]:
 		var s := StageData.load_stage(n)
 		for band in ["far", "mid", "near"]:
 			for lv in Ground.lava_spans(s, band):

@@ -21,12 +21,31 @@ func run() -> void:
 	check(Dialogue.PLATE.position.y >= 90.0, "radio plate sits below the top HUD")
 	var font = UiStyle.font("bold")
 	check(font != null, "title font loads")
-	for n in [1, 2, 3]:
+	for n in [1, 2, 3, 4, 5, 6, 7, 8, 9]:
 		var st := StageData.load_stage(n)
 		var title := StageView.title_card_rect(str(st.get("name", "")), str(st.get("subtitle", "")), font)
 		check(title.size.x > 0.0 and title.size.y > 0.0, "stage %d title card has a rect" % n)
 		check(not Dialogue.PLATE.intersects(title), "stage %d radio plate does not overlap the title card (plate=%s title=%s)" % [n, Dialogue.PLATE, title])
 		check(Dialogue.PLATE.end.x <= title.position.x - 8.0, "stage %d radio plate stays left of the title with a gap (plate_right=%.0f title_left=%.0f)" % [n, Dialogue.PLATE.end.x, title.position.x])
+	# 0.7.0: every line fits the plate (the body font shrinks, never below 18).
+	var all_lines := []
+	var dj = JSON.parse_string(FileAccess.get_file_as_string("res://data/dialogue.json"))
+	for k in dj.rayan:
+		var v = dj.rayan[k]
+		if v is Dictionary: all_lines.append_array(v.values())
+		elif v is Array: all_lines.append_array(v)
+	for k in dj.radio: all_lines.append_array(dj.radio[k])
+	for k in dj.story:
+		for beat in dj.story[k]: all_lines.append(str(beat.text))
+	var too_long := []
+	for line in all_lines:
+		var body := str(line)
+		var c := body.find(": ")
+		if c > 0 and c < 10: body = body.substr(c + 2)
+		var bs := StageView.plate_body_size(font, body)
+		if bs < 18 or font.get_string_size(body, HORIZONTAL_ALIGNMENT_LEFT, -1, bs).x > Dialogue.PLATE.size.x - 28.0:
+			too_long.append(body)
+	check(all_lines.size() > 60 and too_long.is_empty(), "every radio line fits the plate %s" % str(too_long))
 	# Holding the plate during the title does not burn the opening line's life.
 	var hold := Dialogue.new()
 	hold.load_data()

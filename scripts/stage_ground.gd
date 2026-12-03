@@ -109,6 +109,15 @@ static func road_for(type: String, band: String = "mid") -> String:
 		return "track"
 	if type == "snowcat":
 		return "plaza"
+	# 0.7.0
+	if type == "breach_tank":
+		return "street"
+	if type == "cargo":
+		return "runway"
+	if type == "cutter":
+		return "water"
+	if type == "forklift":
+		return "dock"
 	return ""
 
 ## Vertical error between this entity's feet and their contact line, or -1
@@ -149,7 +158,7 @@ static func feet_slack(e: Dictionary) -> float:
 	var tname := str(e.get("type", ""))
 	if tname == "camel":
 		return 3.0 * float(e.get("scale", 1.0)) + 2.0
-	if tname in ["speedboat", "gunboat", "tank", "snowcat"]:
+	if tname in ["speedboat", "gunboat", "tank", "snowcat", "breach_tank", "cargo", "cutter", "forklift"]:
 		return 16.0
 	if e.get("wading", false):
 		return 10.0
@@ -189,7 +198,8 @@ static func has_water(stage: Dictionary) -> bool:
 
 ## Boats, vehicles, pickups and pier crews are never "wading" infantry.
 const DRY_TYPES := ["speedboat", "gunboat", "heli", "food", "powerup", "truck", "technical", "convoy", "jeep", "camel", "pier_gunner", "grenadier",
-	"tank", "snowcat", "gunship", "silo", "skier", "abseiler", "turret", "flamer", "drone"]
+	"tank", "snowcat", "gunship", "silo", "skier", "abseiler", "turret", "flamer", "drone",
+	"rpg", "forklift", "breach_tank", "cargo", "cutter"]
 ## Flying things are never tested against the ground map.
 const AIRBORNE_TYPES := ["heli", "food", "powerup", "gunship", "drone"]
 

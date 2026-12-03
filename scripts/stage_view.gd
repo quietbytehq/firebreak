@@ -169,7 +169,7 @@ func _on_event(name: String, d: Dictionary) -> void:
 			var e: Dictionary = d.entity
 			if e.type in ["food", "powerup"]:
 				sparkle(d.pos, Color(0.6, 1, 0.5) if e.type == "food" else Color(1, 0.85, 0.3))
-			elif e.type in ["mg", "truck", "heli", "technical", "convoy", "sniper", "jeep", "speedboat", "pier_gunner", "gunboat", "rusher", "grenadier", "tank", "snowcat", "gunship", "silo", "turret", "drone", "flamer"] and not d.get("gunner", false):
+			elif e.type in ["mg", "truck", "heli", "technical", "convoy", "sniper", "jeep", "speedboat", "pier_gunner", "gunboat", "rusher", "grenadier", "tank", "snowcat", "gunship", "silo", "turret", "drone", "flamer", "forklift", "breach_tank", "cargo", "cutter"] and not d.get("gunner", false):
 				sparks(d.pos, 8 if d.get("armour", false) else 6)
 			else:
 				dust(d.pos, 4, Color(0.5, 0.45, 0.35))
@@ -180,7 +180,7 @@ func _on_event(name: String, d: Dictionary) -> void:
 			var from := SpriteArt.muzzle_point(e, Vector2(e.x - sim.camera_x, e.y))
 			var dur := 0.14 + 0.1 * (1.0 - clampf(float(e.scale), 0.0, 1.0))
 			incoming.append({"from": from, "to": d.get("to", Vector2(960, 880)), "life": dur, "max": dur,
-				"hit": d.hit, "mg": e.type in ["mg", "heli", "jeep", "speedboat", "gunboat", "pier_gunner", "turret", "tank", "snowcat", "gunship"], "side": float(d.get("side", 0.0)),
+				"hit": d.hit, "mg": e.type in ["mg", "heli", "jeep", "speedboat", "gunboat", "pier_gunner", "turret", "tank", "snowcat", "gunship", "breach_tank", "cargo", "cutter"], "side": float(d.get("side", 0.0)),
 				"band": str(e.get("band", ""))})
 		"player_hit":
 			hurt = minf(1.0, hurt + 0.45)
@@ -218,13 +218,30 @@ func _on_event(name: String, d: Dictionary) -> void:
 				_add({"p": at, "v": Vector2(float(fe.facing) * randf_range(200, 520), randf_range(-60, 40)), "life": 0.5, "max": 0.5, "size": randf_range(14, 30), "col": Color(1.0, randf_range(0.45, 0.8), 0.15, 0.85), "grow": 40.0, "drag": 1.4, "grav": -60.0})
 		"boss_down":
 			var be: Dictionary = d.entity
-			var names := {"tank": "TANK DESTROYED!", "snowcat": "SNOWCAT DESTROYED!", "gunship": "GUNSHIP DOWN!", "silo": "LAUNCHER DESTROYED!"}
+			var names := {"tank": "TANK DESTROYED!", "snowcat": "SNOWCAT DESTROYED!", "gunship": "GUNSHIP DOWN!", "silo": "LAUNCHER DESTROYED!",
+				"breach_tank": "TANK DESTROYED!", "cargo": "CARGO PLANE DOWN!", "cutter": "CUTTER SUNK!"}
 			if names.has(str(be.type)):
 				banner(names[str(be.type)], Vector2(960, 330), Color(1.0, 0.7, 0.3), 64, 2.2)
 				shake = maxf(shake, 22.0)
 				var bp := Vector2(be.x - sim.camera_x, be.y - be.size.y * be.scale * 0.5)
 				for i in 4:
 					explosion(bp + Vector2(randf_range(-160, 160) * be.scale, randf_range(-80, 80) * be.scale), 140.0, i == 0)
+		"wall_break":
+			# Night City: the tank smashes out through the wall.
+			var wp: Vector2 = d.pos
+			shake = maxf(shake, 26.0)
+			explosion(wp, 220.0, true)
+			for i in 26:
+				_add({"p": wp + Vector2(randf_range(-90, 90), randf_range(-140, 20)), "v": Vector2(randf_range(-380, 220), randf_range(-420, -80)), "life": 1.3, "max": 1.3, "size": randf_range(8, 22), "col": Color(randf_range(0.42, 0.6), randf_range(0.26, 0.34), 0.2, 0.95), "grow": 0.0, "drag": 0.6, "grav": 760.0})
+			for i in 10:
+				_add({"p": wp + Vector2(randf_range(-120, 120), randf_range(-100, 30)), "v": Vector2(randf_range(-60, 60), randf_range(-90, -20)), "life": 2.2, "max": 2.2, "size": randf_range(40, 70), "col": Color(0.3, 0.27, 0.24, 0.55), "grow": 40.0, "drag": 0.9, "grav": -10.0})
+			banner("TANK THROUGH THE WALL!", Vector2(960, 330), Color(1.0, 0.6, 0.3), 56, 1.8)
+		"rpg_fire":
+			for i in 8:
+				_add({"p": d.pos, "v": Vector2(randf_range(-120, 120), randf_range(-60, 30)), "life": 0.8, "max": 0.8, "size": randf_range(14, 26), "col": Color(0.7, 0.68, 0.64, 0.5), "grow": 30.0, "drag": 1.4, "grav": -20.0})
+		"forklift_ram":
+			banner("RAMMED!", Vector2(960, 330), Color(1.0, 0.35, 0.25), 60, 1.4)
+			shake = maxf(shake, 24.0)
 		"heli_down":
 			banner("CHOPPER DOWN!", d.pos + Vector2(0, -60), Color(1, 0.7, 0.3), 48, 1.8)
 			shake = maxf(shake, 16.0)
@@ -288,6 +305,10 @@ func _on_kill(d: Dictionary) -> void:
 		banner("TURRET SILENCED", pos + Vector2(0, -90), Color(1.0, 0.82, 0.35), 44, 1.4)
 	elif e.type == "flamer":
 		banner("FLAMER DOWN", pos + Vector2(0, -90), Color(1.0, 0.75, 0.3), 44, 1.4)
+	elif e.type == "rpg":
+		banner("RPG DOWN", pos + Vector2(0, -90), Color(1.0, 0.82, 0.35), 44, 1.4)
+	elif e.type == "forklift":
+		banner("FORKLIFT STOPPED", pos + Vector2(0, -90), Color(1.0, 0.75, 0.3), 44, 1.4)
 	elif e.type == "drone":
 		banner("DRONE DOWN", pos + Vector2(0, -60), Color(1.0, 0.82, 0.35), 34, 1.0)
 	streak_gap = 0.0
@@ -402,7 +423,7 @@ func _update_incoming(delta: float) -> void:
 
 func _emit_vehicle_smoke(delta: float) -> void:
 	for e in sim.entities:
-		if not (e.type in ["heli", "technical", "convoy", "jeep", "gunboat", "tank", "snowcat", "gunship"]): continue
+		if not (e.type in ["heli", "technical", "convoy", "jeep", "gunboat", "tank", "snowcat", "gunship", "breach_tank", "cargo", "cutter", "forklift"]): continue
 		var pos := Vector2(e.x - sim.camera_x, e.y)
 		if e.state == "crash":
 			if randf() < 0.5: _add({"p": pos + Vector2(randf_range(-40, 40), randf_range(-20, 20)), "v": Vector2(randf_range(-40, 40), randf_range(-120, -40)), "life": 1.2, "max": 1.2, "size": randf_range(28, 44), "col": Color(0.17, 0.15, 0.13, 0.5), "grow": 36.0, "drag": 1.0, "grav": -30.0})
@@ -423,6 +444,20 @@ func _emit_flight_smoke(delta: float) -> void:
 			for i in n:
 				_add({"p": p + Vector2(randf_range(-5, 5), randf_range(-5, 5)), "v": Vector2(randf_range(-16, 16), randf_range(-24, 8)), "life": randf_range(0.35, 0.65), "max": 0.65, "size": randf_range(8, 16), "col": Color(0.48, 0.46, 0.42, 0.26), "grow": 28.0, "drag": 1.6, "grav": -16.0})
 
+## 0.7.0: long stage names shrink so the centred title always clears the
+## radio plate on the left (plate right edge + 8 px gap), on every stage.
+const TITLE_NAME_SIZE := 86
+const TITLE_SUB_SIZE := 32
+static func title_font_sizes(name: String, subtitle: String, font: Font) -> Vector2i:
+	var room := 2.0 * (960.0 - (Dialogue.PLATE.end.x + 10.0))
+	var ns := TITLE_NAME_SIZE
+	while ns > 40 and font.get_string_size(name, HORIZONTAL_ALIGNMENT_LEFT, -1, ns).x + 24.0 > room:
+		ns -= 2
+	var ss := TITLE_SUB_SIZE
+	while ss > 20 and subtitle != "" and font.get_string_size(subtitle, HORIZONTAL_ALIGNMENT_LEFT, -1, ss).x + 16.0 > room:
+		ss -= 1
+	return Vector2i(ns, ss)
+
 ## Bounding box of the centred stage name and subtitle, including outlines.
 ## Used to keep the radio plate and tests from sitting on the letters.
 static func title_card_rect(name: String, subtitle: String, font: Font = null) -> Rect2:
@@ -432,8 +467,9 @@ static func title_card_rect(name: String, subtitle: String, font: Font = null) -
 		font = UiStyle.font("bold")
 	if font == null:
 		return Rect2()
-	const NS := 86
-	const SS := 32
+	var sizes := title_font_sizes(name, subtitle, font)
+	var NS := sizes.x
+	var SS := sizes.y
 	const NO := 12
 	const SO := 8
 	var nw: float = font.get_string_size(name, HORIZONTAL_ALIGNMENT_LEFT, -1, NS).x
@@ -463,13 +499,14 @@ func _draw_title_card(ci: Node2D, font: Font) -> void:
 	var sub := str(sim.stage.get("subtitle", ""))
 	if name == "":
 		return
-	var ns := 86
+	var sizes := title_font_sizes(name, sub, font)
+	var ns := sizes.x
 	var nw := font.get_string_size(name, HORIZONTAL_ALIGNMENT_LEFT, -1, ns).x
 	var pos := Vector2(960 - nw * 0.5, 200)
 	ci.draw_string_outline(font, pos, name, HORIZONTAL_ALIGNMENT_LEFT, -1, ns, 12, Color(0, 0, 0, 0.85 * a))
 	ci.draw_string(font, pos, name, HORIZONTAL_ALIGNMENT_LEFT, -1, ns, Color(1, 0.93, 0.72, a))
 	if sub != "":
-		var ss := 32
+		var ss := sizes.y
 		var sw := font.get_string_size(sub, HORIZONTAL_ALIGNMENT_LEFT, -1, ss).x
 		var sp := Vector2(960 - sw * 0.5, 268)
 		ci.draw_string_outline(font, sp, sub, HORIZONTAL_ALIGNMENT_LEFT, -1, ss, 8, Color(0, 0, 0, 0.8 * a))
@@ -526,7 +563,9 @@ func _draw_layer(ci: Node2D, layer: String) -> void:
 			"turret": SpriteArt.turret(ci, e, pos, t)
 			"flamer": SpriteArt.flamer(ci, e, pos, t)
 			"drone": SpriteArt.drone(ci, e, pos, t)
-			"tank", "snowcat", "gunship", "silo": _draw_boss(ci, e, pos)
+			"tank", "snowcat", "gunship", "silo", "breach_tank", "cargo", "cutter": _draw_boss(ci, e, pos)
+			"rpg": SpriteArt.rpg(ci, e, pos, t)
+			"forklift": SpriteArt.forklift(ci, e, pos, t)
 			"truck":
 				Art.tint = Color(1, 1, 1); Art.haze = 0.0
 				Art.begin(ci, pos, e.scale, e.facing, 0.0, e.flash, e.alpha)
@@ -713,5 +752,15 @@ func _draw_radio(ci: Node2D, font: Font) -> void:
 	var body: String = dialogue.text()
 	ci.draw_string_outline(font, plate.position + Vector2(16, 30), sp, HORIZONTAL_ALIGNMENT_LEFT, -1, 22, 5, Color(0, 0, 0, 0.8 * a))
 	ci.draw_string(font, plate.position + Vector2(16, 30), sp, HORIZONTAL_ALIGNMENT_LEFT, -1, 22, Color(1.0, 0.82, 0.45, a))
-	ci.draw_string_outline(font, plate.position + Vector2(16, 62), body, HORIZONTAL_ALIGNMENT_LEFT, plate.size.x - 28, 24, 5, Color(0, 0, 0, 0.8 * a))
-	ci.draw_string(font, plate.position + Vector2(16, 62), body, HORIZONTAL_ALIGNMENT_LEFT, plate.size.x - 28, 24, Color(1, 0.93, 0.82, a))
+	var bs := plate_body_size(font, body)
+	ci.draw_string_outline(font, plate.position + Vector2(16, 62), body, HORIZONTAL_ALIGNMENT_LEFT, plate.size.x - 28, bs, 5, Color(0, 0, 0, 0.8 * a))
+	ci.draw_string(font, plate.position + Vector2(16, 62), body, HORIZONTAL_ALIGNMENT_LEFT, plate.size.x - 28, bs, Color(1, 0.93, 0.82, a))
+
+## 0.7.0: radio body text shrinks (24 down to 17) so a long line fits the
+## plate instead of being cut off at its right edge.
+static func plate_body_size(f: Font, body: String) -> int:
+	var room := Dialogue.PLATE.size.x - 28.0
+	for size in range(24, 16, -1):
+		if f == null or f.get_string_size(body, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x <= room:
+			return size
+	return 17

@@ -55,12 +55,14 @@ carries across the campaign (that work lives with the scoreboard).
    turrets, abseilers on ropes and a gunship over the yard. (Playable.)
 6. **Volcanic Island Base** — A missile base on a burning island at night.
    Flamethrower troops, drone swarms and a launcher rising from its silo. (Playable.)
-7. **Iron Harbour** — A rusted industrial port in dirty weather. Cranes,
-   freighters and warehouses.
-8. **Night Market** — A dense old city after dark. Alleys, rooftops and
-   lantern-lit stalls.
-9. **Blackout City** — A darkened coastal capital. Street grids, a
-   blacked-out palace, tracer fire in the sky.
+7. **Night City Ruins** — A bombed-out city at night. Snipers in the
+   windows and on the rooftops, RPG teams in the rubble, and a tank that
+   smashes out through a wall. (Playable.)
+8. **Canyon Airfield** — A desert airstrip between red cliffs.
+   Paratroopers, armed buggies on the taxiway and a cargo plane that must
+   not take off. (Playable.)
+9. **Iron Harbour** — A rusted port in the rain. Crane snipers, forklift
+   rammers on the dock and a patrol cutter at the berth. (Playable.)
 10. **Honour Gate** — The battle that earns the award: holding the
     ceremonial square and the gate of a freed city. The ceremony itself
     is an interlude after the stage, not a fight. See below.

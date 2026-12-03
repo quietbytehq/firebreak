@@ -110,7 +110,7 @@ static func add_stage_score(name: String, score: int, stage: int) -> int:
 	return _rank_of(store.stages[key], entry)
 
 static func load_settings() -> Dictionary:
-	var s := {"fullscreen": true, "music_volume": 0.8, "sfx_volume": 0.9, "aim_speed": 1.0, "music_on": true, "music_track": 1, "online": true, "seen_briefing": false, "player_name": "PLAYER"}
+	var s := {"fullscreen": true, "music_volume": 0.8, "sfx_volume": 0.9, "aim_speed": 1.0, "music_on": true, "music_track": 1, "online": true, "seen_briefing": false, "player_name": "PLAYER", "update_check": true}
 	var cfg := ConfigFile.new()
 	if cfg.load(SETTINGS_PATH) == OK:
 		for k in s.keys():
@@ -121,6 +121,7 @@ static func load_settings() -> Dictionary:
 	s.music_on = bool(s.music_on)
 	s.online = bool(s.online)
 	s.seen_briefing = bool(s.seen_briefing)
+	s.update_check = bool(s.update_check)
 	s.player_name = clean_name(str(s.player_name))
 	return s
 

@@ -6,7 +6,10 @@
       "3": "Bay's crowded. Boats, pier, and the town.",
       "4": "Whiteout up here. Watch the snow for movement.",
       "5": "Big wall, lots of angles. Eyes up on the catwalks.",
-      "6": "Lava on both sides. Keep your shots tight."
+      "6": "Lava on both sides. Keep your shots tight.",
+      "7": "Night streets. Watch the windows and rooftops.",
+      "8": "Open runway. Paratroopers coming down.",
+      "9": "Wet docks. Snipers up on the cranes."
     },
     "low_health": [
       "I'm hit — still in this.",
@@ -23,14 +26,20 @@
       "2": "Tank on the track. Hit the gunner, then the hatch.",
       "4": "Snowcat on the plaza. Two gunners on it.",
       "5": "Gunship off the wall. Shoot the rocket pods.",
-      "6": "Silo's opening. Hit the three glowing cores."
+      "6": "Silo's opening. Hit the three glowing cores.",
+      "7": "Tank through the wall! Gunner first, then the hatch.",
+      "8": "Cargo plane's rolling. Kill all four engines.",
+      "9": "Cutter at the berth. Drop the roof gun, hit the light."
     },
     "boss_down": {
       "3": "She's going under. Bay is ours.",
       "2": "Tank's burning. Road's clear.",
       "4": "Snowcat's done. Pass is open.",
       "5": "Gunship down. The dam is ours.",
-      "6": "Launcher's gone. That's the base."
+      "6": "Launcher's gone. That's the base.",
+      "7": "Tank's dead. The street is ours.",
+      "8": "She's not flying anywhere. Airfield's clear.",
+      "9": "Cutter's going down. The harbour is ours."
     },
     "low_ammo": [
       "Running dry. Find a drop.",
@@ -71,6 +80,21 @@
       "Command: Volcanic base. Nobody crosses that lava.",
       "Command: Flamers coming. Drop them before they close.",
       "Command: Captured workers in the yard. Do not hit them."
+    ],
+    "7": [
+      "Command: Old city centre. Snipers in the upper floors.",
+      "Command: RPG teams in the rubble. Shoot the rockets down.",
+      "Command: Civilians are still in the streets. Check your fire."
+    ],
+    "8": [
+      "Command: Airfield is live. Paratroopers over the runway.",
+      "Command: Armed buggies on the taxiway. Stop them early.",
+      "Command: Ground crew are civilians. Leave them be."
+    ],
+    "9": [
+      "Command: Port is wet and dark. Watch the crane tops.",
+      "Command: Forklifts are coming at the line. Stop them before they hit.",
+      "Command: Dock workers are civilians. Hold your fire on them."
     ]
   },
   "story": {
@@ -152,6 +176,48 @@
       {
         "t": 140,
         "text": "Command: Silo door's moving. Hit it before it launches."
+      }
+    ],
+    "7": [
+      {
+        "t": 16,
+        "text": "Command: The Ring is holding the old city. Push street by street."
+      },
+      {
+        "t": 76,
+        "text": "Rayan: Scope glint. That's a sniper, take him first."
+      },
+      {
+        "t": 140,
+        "text": "Command: Armour behind that wall. Get ready."
+      }
+    ],
+    "8": [
+      {
+        "t": 16,
+        "text": "Command: Their cargo plane is loading on the runway. It cannot leave."
+      },
+      {
+        "t": 76,
+        "text": "Rayan: More chutes. Shoot them before they land."
+      },
+      {
+        "t": 140,
+        "text": "Command: Engines are turning. Stop that plane."
+      }
+    ],
+    "9": [
+      {
+        "t": 16,
+        "text": "Command: Last supply port on the coast. Clear the docks."
+      },
+      {
+        "t": 76,
+        "text": "Rayan: Forklift on the dock. Don't let it reach us."
+      },
+      {
+        "t": 140,
+        "text": "Command: Patrol cutter coming in to the berth."
       }
     ]
   }

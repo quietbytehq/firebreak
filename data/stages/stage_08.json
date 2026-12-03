@@ -1,0 +1,516 @@
+{
+ "id": "canyon_airfield",
+ "number": 8,
+ "name": "Canyon Airfield",
+ "subtitle": "Stop the cargo plane before it takes off",
+ "background": "res://assets/backgrounds/canyon_airfield.jpg",
+ "world_width": 3840,
+ "duration": 180,
+ "enemy_quota": 148,
+ "music": "music_canyon_airfield",
+ "ambience": "ambience_airfield",
+ "soldier_prefix": "air_rifleman",
+ "villager_kinds": [
+  "crew_man",
+  "crew_woman"
+ ],
+ "shimmer": 0.0008,
+ "light": {
+  "tint": [
+   1.0,
+   0.92,
+   0.82
+  ],
+  "lift": 0.03
+ },
+ "jeep_sprite": "air_buggy",
+ "para_sprite": "air_paratrooper_front",
+ "arena": {
+  "type": "cargo",
+  "t": 144.0,
+  "band": "mid",
+  "scale": 0.68,
+  "hold_frac": 0.6
+ },
+ "scroll": [
+  [
+   0,
+   0
+  ],
+  [
+   36,
+   0
+  ],
+  [
+   52,
+   640
+  ],
+  [
+   86,
+   640
+  ],
+  [
+   108,
+   1400
+  ],
+  [
+   128,
+   1400
+  ],
+  [
+   144,
+   1920
+  ],
+  [
+   180,
+   1920
+  ]
+ ],
+ "bands": {
+  "far": {
+   "scale": 0.28,
+   "damage": 3,
+   "hit_chance": 0.6,
+   "score_mult": 1.5,
+   "zones": [
+    [
+     0,
+     3840,
+     602
+    ]
+   ]
+  },
+  "mid": {
+   "scale": 0.46,
+   "damage": 6,
+   "hit_chance": 0.84,
+   "score_mult": 1.2,
+   "zones": [
+    [
+     0,
+     3840,
+     668
+    ]
+   ]
+  },
+  "near": {
+   "scale": 0.86,
+   "damage": 9,
+   "hit_chance": 0.92,
+   "score_mult": 1.0,
+   "zones": [
+    [
+     0,
+     3840,
+     742
+    ]
+   ]
+  }
+ },
+ "ground": {
+  "near": {
+   "points": [
+    [
+     0,
+     742
+    ],
+    [
+     3840,
+     742
+    ]
+   ],
+   "spans": [
+    [
+     0,
+     3840
+    ]
+   ]
+  },
+  "mid": {
+   "points": [
+    [
+     0,
+     668
+    ],
+    [
+     3840,
+     668
+    ]
+   ],
+   "spans": [
+    [
+     0,
+     3840
+    ]
+   ]
+  },
+  "far": {
+   "points": [
+    [
+     0,
+     604
+    ],
+    [
+     1200,
+     600
+    ],
+    [
+     2400,
+     604
+    ],
+    [
+     3840,
+     604
+    ]
+   ],
+   "spans": [
+    [
+     0,
+     3840
+    ]
+   ]
+  }
+ },
+ "roads": {
+  "track": {
+   "points": [
+    [
+     -400,
+     744
+    ],
+    [
+     0,
+     744
+    ],
+    [
+     3840,
+     744
+    ],
+    [
+     4400,
+     744
+    ]
+   ]
+  },
+  "runway": {
+   "points": [
+    [
+     0,
+     668
+    ],
+    [
+     1920,
+     668
+    ],
+    [
+     3840,
+     668
+    ],
+    [
+     4400,
+     668
+    ]
+   ]
+  }
+ },
+ "truck_avoid": [
+  [
+   1980,
+   2620
+  ]
+ ],
+ "ambient": [
+  {
+   "type": "rifleman",
+   "from": 3.0,
+   "until": 999.0,
+   "every": [
+    0.62,
+    1.1
+   ],
+   "max_alive": 11,
+   "bands": {
+    "far": 0.3,
+    "mid": 0.4,
+    "near": 0.3
+   }
+  },
+  {
+   "type": "villager",
+   "from": 8.0,
+   "until": 170.0,
+   "every": [
+    6.0,
+    10.0
+   ],
+   "max_alive": 3,
+   "bands": {
+    "far": 0.4,
+    "mid": 0.6
+   }
+  },
+  {
+   "type": "food",
+   "from": 14.0,
+   "until": 165.0,
+   "every": [
+    16.0,
+    22.0
+   ],
+   "max_alive": 2,
+   "kinds": {
+    "bread": 1.0,
+    "ration": 0.8,
+    "canteen": 1.0,
+    "water": 1.0
+   }
+  },
+  {
+   "type": "powerup",
+   "from": 22.0,
+   "until": 150.0,
+   "every": [
+    19.0,
+    27.0
+   ],
+   "max_alive": 1,
+   "kinds": {
+    "grenade": 0.35,
+    "rapid": 0.2,
+    "spread": 0.15,
+    "cash_small": 0.18,
+    "ammo": 0.12
+   }
+  },
+  {
+   "type": "paratrooper",
+   "from": 16.0,
+   "until": 150.0,
+   "every": [
+    7.0,
+    11.0
+   ],
+   "max_alive": 3,
+   "bands": {
+    "far": 0.4,
+    "mid": 0.6
+   }
+  }
+ ],
+ "waves": [
+  {
+   "t": 2.0,
+   "type": "rifleman",
+   "band": "far",
+   "count": 3,
+   "interval": 0.6
+  },
+  {
+   "t": 5.0,
+   "type": "rifleman",
+   "band": "mid",
+   "count": 3,
+   "interval": 0.55
+  },
+  {
+   "t": 9.0,
+   "type": "rifleman",
+   "band": "near",
+   "count": 2,
+   "interval": 0.6
+  },
+  {
+   "t": 12.0,
+   "type": "villager",
+   "band": "mid"
+  },
+  {
+   "t": 16.0,
+   "type": "paratrooper",
+   "band": "mid",
+   "count": 3,
+   "interval": 0.6
+  },
+  {
+   "t": 22.0,
+   "type": "food",
+   "kind": "water"
+  },
+  {
+   "t": 24.0,
+   "type": "jeep",
+   "band": "near"
+  },
+  {
+   "t": 28.0,
+   "type": "rifleman",
+   "band": "mid",
+   "count": 4,
+   "interval": 0.45
+  },
+  {
+   "t": 34.0,
+   "type": "paratrooper",
+   "band": "far",
+   "count": 3,
+   "interval": 0.5
+  },
+  {
+   "t": 40.0,
+   "type": "rifleman",
+   "band": "far",
+   "count": 4,
+   "interval": 0.5
+  },
+  {
+   "t": 46.0,
+   "type": "villager",
+   "band": "far",
+   "count": 2,
+   "interval": 0.6
+  },
+  {
+   "t": 50.0,
+   "type": "jeep",
+   "band": "near"
+  },
+  {
+   "t": 54.0,
+   "type": "rifleman",
+   "band": "near",
+   "count": 3,
+   "interval": 0.5
+  },
+  {
+   "t": 60.0,
+   "type": "paratrooper",
+   "band": "mid",
+   "count": 4,
+   "interval": 0.5
+  },
+  {
+   "t": 66.0,
+   "type": "powerup",
+   "kind": "grenade"
+  },
+  {
+   "t": 70.0,
+   "type": "rifleman",
+   "band": "mid",
+   "count": 4,
+   "interval": 0.45
+  },
+  {
+   "t": 76.0,
+   "type": "rifleman",
+   "band": "far",
+   "count": 4,
+   "interval": 0.45
+  },
+  {
+   "t": 82.0,
+   "type": "heli",
+   "band": "sky"
+  },
+  {
+   "t": 88.0,
+   "type": "jeep",
+   "band": "near"
+  },
+  {
+   "t": 92.0,
+   "type": "rifleman",
+   "band": "near",
+   "count": 3,
+   "interval": 0.5
+  },
+  {
+   "t": 98.0,
+   "type": "paratrooper",
+   "band": "far",
+   "count": 4,
+   "interval": 0.45
+  },
+  {
+   "t": 104.0,
+   "type": "rifleman",
+   "band": "mid",
+   "count": 4,
+   "interval": 0.45
+  },
+  {
+   "t": 110.0,
+   "type": "jeep",
+   "band": "near"
+  },
+  {
+   "t": 114.0,
+   "type": "food",
+   "kind": "ration"
+  },
+  {
+   "t": 118.0,
+   "type": "paratrooper",
+   "band": "mid",
+   "count": 3,
+   "interval": 0.5
+  },
+  {
+   "t": 124.0,
+   "type": "rifleman",
+   "band": "mid",
+   "count": 5,
+   "interval": 0.4
+  },
+  {
+   "t": 130.0,
+   "type": "rifleman",
+   "band": "far",
+   "count": 3,
+   "interval": 0.5
+  },
+  {
+   "t": 136.0,
+   "type": "rifleman",
+   "band": "near",
+   "count": 3,
+   "interval": 0.5
+  },
+  {
+   "t": 144.0,
+   "type": "cargo",
+   "band": "mid",
+   "scale": 0.68
+  },
+  {
+   "t": 150.0,
+   "type": "paratrooper",
+   "band": "far",
+   "count": 3,
+   "interval": 0.5
+  },
+  {
+   "t": 156.0,
+   "type": "rifleman",
+   "band": "mid",
+   "count": 3,
+   "interval": 0.45
+  },
+  {
+   "t": 160.0,
+   "type": "powerup",
+   "kind": "ammo"
+  },
+  {
+   "t": 166.0,
+   "type": "rifleman",
+   "band": "near",
+   "count": 2,
+   "interval": 0.6
+  }
+ ],
+ "diff_mult": {
+  "fire_rate": 1.5,
+  "density": 1.4
+ }
+}

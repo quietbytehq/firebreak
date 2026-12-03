@@ -19,7 +19,7 @@ func _initialize() -> void: call_deferred("run")
 func frames(n: int) -> void:
 	for i in n: await process_frame
 func run() -> void:
-	var names := ["River Village", "Dune Sea", "Coral Coast", "Snowbound Pass", "Mountain Dam", "Volcanic Island Base", "Iron Harbour", "Night Market", "Blackout City", "Honour Gate", "Storm Jetty", "Ember Yard"]
+	var names := ["River Village", "Dune Sea", "Coral Coast", "Snowbound Pass", "Mountain Dam", "Volcanic Island Base", "Night City Ruins", "Canyon Airfield", "Iron Harbour", "Honour Gate", "Storm Jetty", "Ember Yard"]
 	var stages: Array = StageData.campaign().get("stages", [])
 	check(stages.size() == 12, "campaign lists 12 named stages")
 	for i in names.size():
@@ -28,11 +28,11 @@ func run() -> void:
 		check(str(s.get("brief", "")) != "", "stage %d has a one-line brief" % (i + 1))
 		var m: Array = s.get("map", [])
 		check(m.size() == 2 and float(m[0]) > 0.0 and float(m[0]) < 1.0 and float(m[1]) > 0.0 and float(m[1]) < 1.0, "stage %d has a map pin" % (i + 1))
-		if i <= 5:
+		if i <= 8:
 			check(bool(s.get("playable", false)), "stage %d is playable" % (i + 1))
 		else:
 			check(not bool(s.get("playable", false)), "stage %d is not playable yet" % (i + 1))
-	check(str(StageData.campaign().get("version", "")) == "0.6.0", "campaign version is 0.6.0")
+	check(str(StageData.campaign().get("version", "")) == "0.7.0", "campaign version is 0.7.0")
 	for path in ["res://assets/ui/briefing_bg.jpg", "res://assets/ui/travel_map.jpg",
 			"res://assets/ui/hud/plate.png", "res://assets/ui/hud/icon_score.png",
 			"res://assets/ui/hud/icon_cash.png", "res://assets/ui/hud/icon_clock.png",
@@ -74,8 +74,16 @@ func run() -> void:
 	check(str(mscr.next_entry().get("name", "")) == "Snowbound Pass", "next stage after Coral Coast is Snowbound Pass")
 	check(mscr.hint_text().contains("SNOWBOUND PASS") and not mscr.hint_text().contains("COMING SOON"), "after stage 3 the map offers Snowbound Pass as the next playable stage")
 	mscr.setup(6, false)
-	check(str(mscr.next_entry().get("name", "")) == "Iron Harbour", "next stage after Volcanic Island Base is Iron Harbour")
-	check(mscr.hint_text().contains("IRON HARBOUR") and mscr.hint_text().contains("COMING SOON"), "map says Next: Iron Harbour — coming soon")
+	check(str(mscr.next_entry().get("name", "")) == "Night City Ruins", "next stage after Volcanic Island Base is Night City Ruins")
+	check(mscr.hint_text().contains("NIGHT CITY RUINS") and not mscr.hint_text().contains("COMING SOON"), "after stage 6 the map offers Night City Ruins as playable")
+	mscr.setup(7, false)
+	check(str(mscr.next_entry().get("name", "")) == "Canyon Airfield", "next stage after Night City Ruins is Canyon Airfield")
+	mscr.setup(8, false)
+	check(str(mscr.next_entry().get("name", "")) == "Iron Harbour", "next stage after Canyon Airfield is Iron Harbour")
+	check(mscr.hint_text().contains("IRON HARBOUR") and not mscr.hint_text().contains("COMING SOON"), "after stage 8 the map offers Iron Harbour as playable")
+	mscr.setup(9, false)
+	check(str(mscr.next_entry().get("name", "")) == "Honour Gate", "next stage after Iron Harbour is Honour Gate")
+	check(mscr.hint_text().contains("HONOUR GATE") and mscr.hint_text().contains("COMING SOON"), "map says Next: Honour Gate — coming soon")
 	mscr.setup(0, true)
 	check(mscr.preview and mscr.hint_text().contains("EMBER RING"), "preview map names the Ember Ring route")
 	# Main scene wiring: a single START button; first play opens the briefing.

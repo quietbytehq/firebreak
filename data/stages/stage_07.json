@@ -1,0 +1,572 @@
+{
+ "id": "night_city",
+ "number": 7,
+ "name": "Night City Ruins",
+ "subtitle": "Street fighting under a burning skyline",
+ "background": "res://assets/backgrounds/night_city.jpg",
+ "world_width": 3840,
+ "duration": 180,
+ "enemy_quota": 142,
+ "music": "music_night_city",
+ "ambience": "ambience_city",
+ "soldier_prefix": "city_rifleman",
+ "villager_kinds": [
+  "city_man",
+  "city_woman"
+ ],
+ "shimmer": 0.0,
+ "light": {
+  "tint": [
+   0.78,
+   0.8,
+   0.95
+  ],
+  "lift": 0.06
+ },
+ "sniper_sprite": "city_sniper",
+ "arena": {
+  "type": "breach_tank",
+  "t": 144.0,
+  "band": "mid",
+  "scale": 0.62,
+  "hold_frac": 0.6,
+  "emerge_x": 3530,
+  "emerge_y": 470
+ },
+ "scroll": [
+  [
+   0,
+   0
+  ],
+  [
+   36,
+   0
+  ],
+  [
+   52,
+   640
+  ],
+  [
+   86,
+   640
+  ],
+  [
+   108,
+   1400
+  ],
+  [
+   128,
+   1400
+  ],
+  [
+   144,
+   1920
+  ],
+  [
+   180,
+   1920
+  ]
+ ],
+ "bands": {
+  "far": {
+   "scale": 0.28,
+   "damage": 3,
+   "hit_chance": 0.6,
+   "score_mult": 1.5,
+   "zones": [
+    [
+     0,
+     3840,
+     586
+    ]
+   ]
+  },
+  "mid": {
+   "scale": 0.46,
+   "damage": 6,
+   "hit_chance": 0.82,
+   "score_mult": 1.2,
+   "zones": [
+    [
+     0,
+     3840,
+     632
+    ]
+   ]
+  },
+  "near": {
+   "scale": 0.86,
+   "damage": 9,
+   "hit_chance": 0.9,
+   "score_mult": 1.0,
+   "zones": [
+    [
+     0,
+     3840,
+     688
+    ]
+   ]
+  }
+ },
+ "ground": {
+  "near": {
+   "points": [
+    [
+     0,
+     688
+    ],
+    [
+     3840,
+     688
+    ]
+   ],
+   "spans": [
+    [
+     0,
+     3840
+    ]
+   ]
+  },
+  "mid": {
+   "points": [
+    [
+     0,
+     632
+    ],
+    [
+     3840,
+     632
+    ]
+   ],
+   "spans": [
+    [
+     0,
+     3840
+    ]
+   ]
+  },
+  "far": {
+   "points": [
+    [
+     0,
+     586
+    ],
+    [
+     3840,
+     586
+    ]
+   ],
+   "spans": [
+    [
+     0,
+     3840
+    ]
+   ]
+  }
+ },
+ "roads": {
+  "street": {
+   "points": [
+    [
+     0,
+     634
+    ],
+    [
+     1920,
+     634
+    ],
+    [
+     3840,
+     634
+    ],
+    [
+     4400,
+     634
+    ]
+   ]
+  }
+ },
+ "sniper_spots": [
+  {
+   "x": 60,
+   "y": 370,
+   "band": "far",
+   "scale": 0.22
+  },
+  {
+   "x": 120,
+   "y": 370,
+   "band": "far",
+   "scale": 0.22
+  },
+  {
+   "x": 180,
+   "y": 283,
+   "band": "far",
+   "scale": 0.22
+  },
+  {
+   "x": 280,
+   "y": 217,
+   "band": "far",
+   "scale": 0.22
+  },
+  {
+   "x": 330,
+   "y": 217,
+   "band": "far",
+   "scale": 0.22
+  },
+  {
+   "x": 395,
+   "y": 283,
+   "band": "far",
+   "scale": 0.22
+  },
+  {
+   "x": 390,
+   "y": 370,
+   "band": "far",
+   "scale": 0.22
+  },
+  {
+   "x": 330,
+   "y": 150,
+   "band": "far",
+   "scale": 0.22
+  },
+  {
+   "x": 650,
+   "y": 330,
+   "band": "far",
+   "scale": 0.22
+  },
+  {
+   "x": 790,
+   "y": 326,
+   "band": "far",
+   "scale": 0.22
+  },
+  {
+   "x": 2700,
+   "y": 372,
+   "band": "far",
+   "scale": 0.22
+  },
+  {
+   "x": 2830,
+   "y": 372,
+   "band": "far",
+   "scale": 0.22
+  },
+  {
+   "x": 3360,
+   "y": 258,
+   "band": "far",
+   "scale": 0.22
+  },
+  {
+   "x": 3650,
+   "y": 176,
+   "band": "far",
+   "scale": 0.22
+  }
+ ],
+ "ambient": [
+  {
+   "type": "rifleman",
+   "from": 3.0,
+   "until": 999.0,
+   "every": [
+    0.65,
+    1.15
+   ],
+   "max_alive": 10,
+   "bands": {
+    "far": 0.3,
+    "mid": 0.4,
+    "near": 0.3
+   }
+  },
+  {
+   "type": "villager",
+   "from": 8.0,
+   "until": 170.0,
+   "every": [
+    6.0,
+    10.0
+   ],
+   "max_alive": 3,
+   "bands": {
+    "far": 0.4,
+    "mid": 0.6
+   }
+  },
+  {
+   "type": "food",
+   "from": 14.0,
+   "until": 165.0,
+   "every": [
+    16.0,
+    22.0
+   ],
+   "max_alive": 2,
+   "kinds": {
+    "bread": 1.0,
+    "ration": 0.8,
+    "canteen": 1.0,
+    "water": 0.8
+   }
+  },
+  {
+   "type": "powerup",
+   "from": 22.0,
+   "until": 150.0,
+   "every": [
+    19.0,
+    27.0
+   ],
+   "max_alive": 1,
+   "kinds": {
+    "grenade": 0.35,
+    "rapid": 0.2,
+    "spread": 0.15,
+    "cash_small": 0.18,
+    "ammo": 0.12
+   }
+  },
+  {
+   "type": "sniper",
+   "from": 12.0,
+   "until": 140.0,
+   "every": [
+    9.0,
+    14.0
+   ],
+   "max_alive": 2,
+   "bands": {
+    "far": 1.0
+   }
+  },
+  {
+   "type": "rpg",
+   "from": 20.0,
+   "until": 160.0,
+   "every": [
+    12.0,
+    17.0
+   ],
+   "max_alive": 1,
+   "bands": {
+    "mid": 0.6,
+    "near": 0.4
+   }
+  }
+ ],
+ "waves": [
+  {
+   "t": 2.0,
+   "type": "rifleman",
+   "band": "far",
+   "count": 3,
+   "interval": 0.6
+  },
+  {
+   "t": 5.0,
+   "type": "rifleman",
+   "band": "mid",
+   "count": 3,
+   "interval": 0.55
+  },
+  {
+   "t": 8.0,
+   "type": "sniper",
+   "band": "far"
+  },
+  {
+   "t": 11.0,
+   "type": "rifleman",
+   "band": "near",
+   "count": 2,
+   "interval": 0.6
+  },
+  {
+   "t": 14.0,
+   "type": "villager",
+   "band": "mid"
+  },
+  {
+   "t": 18.0,
+   "type": "rpg",
+   "band": "mid"
+  },
+  {
+   "t": 22.0,
+   "type": "food",
+   "kind": "canteen"
+  },
+  {
+   "t": 26.0,
+   "type": "rifleman",
+   "band": "mid",
+   "count": 4,
+   "interval": 0.45
+  },
+  {
+   "t": 30.0,
+   "type": "sniper",
+   "band": "far",
+   "count": 2,
+   "interval": 1.2
+  },
+  {
+   "t": 36.0,
+   "type": "rifleman",
+   "band": "far",
+   "count": 4,
+   "interval": 0.5
+  },
+  {
+   "t": 42.0,
+   "type": "rpg",
+   "band": "near"
+  },
+  {
+   "t": 46.0,
+   "type": "villager",
+   "band": "far",
+   "count": 2,
+   "interval": 0.6
+  },
+  {
+   "t": 50.0,
+   "type": "rifleman",
+   "band": "near",
+   "count": 3,
+   "interval": 0.5
+  },
+  {
+   "t": 56.0,
+   "type": "sniper",
+   "band": "far"
+  },
+  {
+   "t": 60.0,
+   "type": "rifleman",
+   "band": "mid",
+   "count": 4,
+   "interval": 0.45
+  },
+  {
+   "t": 66.0,
+   "type": "powerup",
+   "kind": "grenade"
+  },
+  {
+   "t": 70.0,
+   "type": "rpg",
+   "band": "mid"
+  },
+  {
+   "t": 76.0,
+   "type": "rifleman",
+   "band": "far",
+   "count": 4,
+   "interval": 0.45
+  },
+  {
+   "t": 82.0,
+   "type": "heli",
+   "band": "sky"
+  },
+  {
+   "t": 90.0,
+   "type": "rifleman",
+   "band": "near",
+   "count": 3,
+   "interval": 0.5
+  },
+  {
+   "t": 96.0,
+   "type": "sniper",
+   "band": "far",
+   "count": 2,
+   "interval": 1.0
+  },
+  {
+   "t": 102.0,
+   "type": "rifleman",
+   "band": "mid",
+   "count": 4,
+   "interval": 0.45
+  },
+  {
+   "t": 108.0,
+   "type": "rpg",
+   "band": "near"
+  },
+  {
+   "t": 114.0,
+   "type": "food",
+   "kind": "ration"
+  },
+  {
+   "t": 118.0,
+   "type": "sniper",
+   "band": "far"
+  },
+  {
+   "t": 124.0,
+   "type": "rifleman",
+   "band": "mid",
+   "count": 4,
+   "interval": 0.45
+  },
+  {
+   "t": 130.0,
+   "type": "rpg",
+   "band": "mid"
+  },
+  {
+   "t": 136.0,
+   "type": "rifleman",
+   "band": "near",
+   "count": 3,
+   "interval": 0.5
+  },
+  {
+   "t": 144.0,
+   "type": "breach_tank",
+   "band": "mid",
+   "scale": 0.62
+  },
+  {
+   "t": 150.0,
+   "type": "rifleman",
+   "band": "far",
+   "count": 3,
+   "interval": 0.5
+  },
+  {
+   "t": 156.0,
+   "type": "rpg",
+   "band": "mid"
+  },
+  {
+   "t": 160.0,
+   "type": "powerup",
+   "kind": "ammo"
+  },
+  {
+   "t": 166.0,
+   "type": "rifleman",
+   "band": "near",
+   "count": 2,
+   "interval": 0.6
+  }
+ ],
+ "diff_mult": {
+  "fire_rate": 1.45,
+  "density": 1.35
+ }
+}

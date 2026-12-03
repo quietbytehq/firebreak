@@ -1,0 +1,617 @@
+{
+ "id": "iron_harbour",
+ "number": 9,
+ "name": "Iron Harbour",
+ "subtitle": "Cranes, containers and a cutter in the rain",
+ "background": "res://assets/backgrounds/iron_harbour.jpg",
+ "world_width": 3840,
+ "duration": 180,
+ "enemy_quota": 153.6,
+ "music": "music_iron_harbour",
+ "ambience": "ambience_harbour",
+ "soldier_prefix": "dock_rifleman",
+ "villager_kinds": [
+  "dock_man",
+  "dock_woman"
+ ],
+ "shimmer": 0.0,
+ "light": {
+  "tint": [
+   0.8,
+   0.86,
+   0.94
+  ],
+  "lift": 0.05
+ },
+ "sniper_sprite": "dock_sniper",
+ "arena": {
+  "type": "cutter",
+  "t": 144.0,
+  "band": "far",
+  "scale": 0.72,
+  "hold_frac": 0.8
+ },
+ "scroll": [
+  [
+   0,
+   0
+  ],
+  [
+   36,
+   0
+  ],
+  [
+   52,
+   640
+  ],
+  [
+   86,
+   640
+  ],
+  [
+   108,
+   1400
+  ],
+  [
+   128,
+   1400
+  ],
+  [
+   144,
+   1920
+  ],
+  [
+   180,
+   1920
+  ]
+ ],
+ "water_combat": false,
+ "bands": {
+  "far": {
+   "scale": 0.27,
+   "damage": 3,
+   "hit_chance": 0.6,
+   "score_mult": 1.5,
+   "zones": [
+    [
+     0,
+     470,
+     522
+    ],
+    [
+     2090,
+     3150,
+     538
+    ]
+   ]
+  },
+  "mid": {
+   "scale": 0.46,
+   "damage": 6,
+   "hit_chance": 0.84,
+   "score_mult": 1.2,
+   "zones": [
+    [
+     0,
+     3840,
+     646
+    ]
+   ]
+  },
+  "near": {
+   "scale": 0.86,
+   "damage": 9,
+   "hit_chance": 0.92,
+   "score_mult": 1.0,
+   "zones": [
+    [
+     0,
+     3840,
+     722
+    ]
+   ]
+  }
+ },
+ "ground": {
+  "near": {
+   "points": [
+    [
+     0,
+     722
+    ],
+    [
+     3840,
+     722
+    ]
+   ],
+   "spans": [
+    [
+     0,
+     3840
+    ]
+   ]
+  },
+  "mid": {
+   "points": [
+    [
+     0,
+     646
+    ],
+    [
+     3840,
+     646
+    ]
+   ],
+   "spans": [
+    [
+     0,
+     3840
+    ]
+   ]
+  },
+  "far": {
+   "points": [
+    [
+     0,
+     522
+    ],
+    [
+     470,
+     522
+    ],
+    [
+     2090,
+     538
+    ],
+    [
+     3150,
+     538
+    ],
+    [
+     3840,
+     538
+    ]
+   ],
+   "spans": [
+    [
+     0,
+     470
+    ],
+    [
+     2090,
+     3150
+    ]
+   ]
+  }
+ },
+ "roads": {
+  "dock": {
+   "points": [
+    [
+     -400,
+     650
+    ],
+    [
+     0,
+     650
+    ],
+    [
+     3840,
+     650
+    ],
+    [
+     4400,
+     650
+    ]
+   ]
+  },
+  "water": {
+   "points": [
+    [
+     3150,
+     548
+    ],
+    [
+     3840,
+     548
+    ],
+    [
+     4500,
+     548
+    ]
+   ]
+  }
+ },
+ "water": {
+  "points": [
+   [
+    470,
+    545
+   ],
+   [
+    3840,
+    545
+   ]
+  ],
+  "spans": [
+   [
+    480,
+    2080
+   ],
+   [
+    3160,
+    3840
+   ]
+  ],
+  "bands": {
+   "far": {
+    "points": [
+     [
+      470,
+      545
+     ],
+     [
+      3840,
+      545
+     ]
+    ],
+    "spans": [
+     [
+      480,
+      2080
+     ],
+     [
+      3160,
+      3840
+     ]
+    ]
+   }
+  }
+ },
+ "sniper_spots": [
+  {
+   "x": 250,
+   "y": 178,
+   "band": "far",
+   "scale": 0.22
+  },
+  {
+   "x": 470,
+   "y": 219,
+   "band": "far",
+   "scale": 0.22
+  },
+  {
+   "x": 380,
+   "y": 324,
+   "band": "far",
+   "scale": 0.22
+  },
+  {
+   "x": 2200,
+   "y": 354,
+   "band": "far",
+   "scale": 0.22
+  },
+  {
+   "x": 2420,
+   "y": 352,
+   "band": "far",
+   "scale": 0.22
+  },
+  {
+   "x": 3330,
+   "y": 356,
+   "band": "far",
+   "scale": 0.22
+  },
+  {
+   "x": 3560,
+   "y": 356,
+   "band": "far",
+   "scale": 0.22
+  }
+ ],
+ "ambient": [
+  {
+   "type": "rifleman",
+   "from": 3.0,
+   "until": 999.0,
+   "every": [
+    0.6,
+    1.05
+   ],
+   "max_alive": 11,
+   "bands": {
+    "far": 0.25,
+    "mid": 0.42,
+    "near": 0.33
+   }
+  },
+  {
+   "type": "villager",
+   "from": 8.0,
+   "until": 170.0,
+   "every": [
+    6.0,
+    10.0
+   ],
+   "max_alive": 3,
+   "bands": {
+    "mid": 0.7,
+    "far": 0.3
+   }
+  },
+  {
+   "type": "food",
+   "from": 14.0,
+   "until": 165.0,
+   "every": [
+    16.0,
+    22.0
+   ],
+   "max_alive": 2,
+   "kinds": {
+    "bread": 1.0,
+    "ration": 0.8,
+    "canteen": 1.0,
+    "water": 0.8
+   }
+  },
+  {
+   "type": "powerup",
+   "from": 22.0,
+   "until": 150.0,
+   "every": [
+    19.0,
+    27.0
+   ],
+   "max_alive": 1,
+   "kinds": {
+    "grenade": 0.35,
+    "rapid": 0.2,
+    "spread": 0.15,
+    "cash_small": 0.18,
+    "ammo": 0.12
+   }
+  },
+  {
+   "type": "sniper",
+   "from": 14.0,
+   "until": 140.0,
+   "every": [
+    10.0,
+    15.0
+   ],
+   "max_alive": 2,
+   "bands": {
+    "far": 1.0
+   }
+  },
+  {
+   "type": "forklift",
+   "from": 24.0,
+   "until": 150.0,
+   "every": [
+    13.0,
+    18.0
+   ],
+   "max_alive": 1,
+   "bands": {
+    "mid": 1.0
+   }
+  }
+ ],
+ "waves": [
+  {
+   "t": 2.0,
+   "type": "rifleman",
+   "band": "mid",
+   "count": 3,
+   "interval": 0.6
+  },
+  {
+   "t": 5.0,
+   "type": "rifleman",
+   "band": "near",
+   "count": 3,
+   "interval": 0.55
+  },
+  {
+   "t": 8.0,
+   "type": "sniper",
+   "band": "far"
+  },
+  {
+   "t": 11.0,
+   "type": "rifleman",
+   "band": "far",
+   "count": 2,
+   "interval": 0.6
+  },
+  {
+   "t": 14.0,
+   "type": "villager",
+   "band": "mid"
+  },
+  {
+   "t": 18.0,
+   "type": "forklift",
+   "band": "mid",
+   "from": "right"
+  },
+  {
+   "t": 22.0,
+   "type": "food",
+   "kind": "canteen"
+  },
+  {
+   "t": 26.0,
+   "type": "rifleman",
+   "band": "mid",
+   "count": 4,
+   "interval": 0.45
+  },
+  {
+   "t": 30.0,
+   "type": "sniper",
+   "band": "far",
+   "count": 2,
+   "interval": 1.2
+  },
+  {
+   "t": 36.0,
+   "type": "rifleman",
+   "band": "near",
+   "count": 4,
+   "interval": 0.5
+  },
+  {
+   "t": 42.0,
+   "type": "forklift",
+   "band": "mid",
+   "from": "left"
+  },
+  {
+   "t": 46.0,
+   "type": "villager",
+   "band": "mid",
+   "count": 2,
+   "interval": 0.6
+  },
+  {
+   "t": 50.0,
+   "type": "rifleman",
+   "band": "far",
+   "count": 3,
+   "interval": 0.5
+  },
+  {
+   "t": 56.0,
+   "type": "sniper",
+   "band": "far"
+  },
+  {
+   "t": 60.0,
+   "type": "rifleman",
+   "band": "mid",
+   "count": 4,
+   "interval": 0.45
+  },
+  {
+   "t": 66.0,
+   "type": "powerup",
+   "kind": "grenade"
+  },
+  {
+   "t": 70.0,
+   "type": "forklift",
+   "band": "mid",
+   "from": "right"
+  },
+  {
+   "t": 76.0,
+   "type": "rifleman",
+   "band": "near",
+   "count": 4,
+   "interval": 0.45
+  },
+  {
+   "t": 82.0,
+   "type": "heli",
+   "band": "sky"
+  },
+  {
+   "t": 90.0,
+   "type": "rifleman",
+   "band": "mid",
+   "count": 4,
+   "interval": 0.45
+  },
+  {
+   "t": 96.0,
+   "type": "sniper",
+   "band": "far",
+   "count": 2,
+   "interval": 1.0
+  },
+  {
+   "t": 102.0,
+   "type": "rifleman",
+   "band": "near",
+   "count": 4,
+   "interval": 0.45
+  },
+  {
+   "t": 108.0,
+   "type": "forklift",
+   "band": "mid",
+   "from": "left"
+  },
+  {
+   "t": 114.0,
+   "type": "food",
+   "kind": "ration"
+  },
+  {
+   "t": 118.0,
+   "type": "sniper",
+   "band": "far"
+  },
+  {
+   "t": 124.0,
+   "type": "rifleman",
+   "band": "mid",
+   "count": 5,
+   "interval": 0.4
+  },
+  {
+   "t": 130.0,
+   "type": "forklift",
+   "band": "mid",
+   "from": "right"
+  },
+  {
+   "t": 136.0,
+   "type": "rifleman",
+   "band": "near",
+   "count": 3,
+   "interval": 0.5
+  },
+  {
+   "t": 144.0,
+   "type": "cutter",
+   "band": "far",
+   "scale": 0.72
+  },
+  {
+   "t": 150.0,
+   "type": "rifleman",
+   "band": "mid",
+   "count": 3,
+   "interval": 0.5
+  },
+  {
+   "t": 156.0,
+   "type": "forklift",
+   "band": "mid",
+   "from": "left"
+  },
+  {
+   "t": 160.0,
+   "type": "powerup",
+   "kind": "ammo"
+  },
+  {
+   "t": 166.0,
+   "type": "rifleman",
+   "band": "near",
+   "count": 3,
+   "interval": 0.5
+  }
+ ],
+ "diff_mult": {
+  "fire_rate": 1.55,
+  "density": 1.45
+ }
+}

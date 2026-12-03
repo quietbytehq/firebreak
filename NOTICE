@@ -14,7 +14,10 @@ arms (assets/sprites/fp/, added in 0.3.1) and the app icon were
 created for this project with AI image generation and then cut out and edited for
 the game. The 0.6.0 backgrounds (snowbound_pass.jpg, mountain_dam.jpg,
 volcanic_base.jpg), the stage 4-6 soldiers, civilians and enemies, and the boss
-vehicles (boss_*.png) were made the same way with Grok Imagine. They are included for use within Firebreak. The truck is still drawn in
+vehicles (boss_*.png) were made the same way with Grok Imagine. So were the 0.7.0
+backgrounds (night_city.jpg, canyon_airfield.jpg, iron_harbour.jpg), the stage 7-9
+soldiers, snipers, RPG troops, paratroopers, civilians, the airfield buggy, the dock
+forklift and the breach tank, cargo plane and patrol cutter. They are included for use within Firebreak. The truck is still drawn in
 code. All soldiers and vehicles are generic, with no flags or insignia. Weapon names
 (for example "Viper 9" or "Hammer RPG") and weapon icons are original to Firebreak, carry
 no maker's names, logos or markings, and are not endorsed by any manufacturer. No existing
@@ -112,6 +115,28 @@ converted to Ogg Vorbis.
 - assets/audio/ski_swish.ogg, ice_crack.ogg, rope_zip.ogg, flame_burst.ogg,
   missile_launch.ogg, silo_servo.ogg, tank_cannon.ogg — ElevenLabs Sound Effects
   (eleven_text_to_sound_v2).
+
+STAGES 7-9 MUSIC, AMBIENCE AND EFFECTS (0.7.0, ElevenLabs)
+Generated for Firebreak with ElevenLabs and covered by the MUSIC and SOUND EFFECTS
+terms above (same plan notes apply). Loudness-normalised (about -16 LUFS for music
+and effects, about -20 LUFS for ambience and engine loops), loop seams crossfaded,
+converted to Ogg Vorbis.
+
+- assets/audio/music_night_city.ogg, music_iron_harbour.ogg — ElevenLabs Music
+  (eleven_music_v2_5), generated instrumental-only (no vocals or lyrics).
+- assets/audio/ambience_city.ogg, ambience_airfield.ogg, ambience_harbour.ogg,
+  prop_engine.ogg, forklift_engine.ogg — ElevenLabs Sound Effects
+  (eleven_text_to_sound_v3).
+- assets/audio/rpg_launch.ogg, wall_break.ogg, cutter_horn.ogg — ElevenLabs Sound
+  Effects (eleven_text_to_sound_v2).
+
+UPDATE CHECK (0.7.0)
+At startup the game sends one HTTPS request to the public GitHub API
+(api.github.com, releases of quietbytehq/firebreak) to see whether a newer
+version exists. No player name, score or other player data is sent; GitHub
+receives the usual request details (IP address and a "Firebreak/<version>"
+user agent) under its own privacy terms. The check can be turned off with
+"Update check" in the title menu.
 
 TYPEFACE
 The compact display font is Barlow Condensed, Copyright 2017 The Barlow Project

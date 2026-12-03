@@ -32,6 +32,12 @@ const SCORES_RECT := Rect2(1410, 590, 490, 430)
 const NAME_RECT := Rect2(1410, 528, 490, 52)
 const GLOBAL_RECT := Rect2(1430, 958, 450, 48)
 const GLOBAL_URL := "https://firebreak.quietbytehq.uk"
+## 0.7.0 update notice, above the player name on the right.
+const UPDATE_RECT := Rect2(1410, 448, 490, 70)
+const Updater := preload("res://scripts/updater.gd")
+var update_tag := ""
+var update_url := ""
+var update_snap := false
 
 func _ready() -> void:
 	bg = load("res://assets/ui/title_bg.jpg")
@@ -78,8 +84,20 @@ func tab_defs() -> Array:
 	var out: Array = [{"id": "run", "title": "RUN"}]
 	for s in StageData.campaign().get("stages", []):
 		if bool(s.get("playable", false)):
-			out.append({"id": str(int(s.get("number", 0))), "title": str(s.get("name", ""))})
+			out.append({"id": str(int(s.get("number", 0))), "title": str(s.get("name", "")), "name": str(s.get("name", ""))})
+	# 0.7.0: nine stage tabs do not fit as names, so they become numbers and
+	# the chosen stage's name is shown above its table.
+	if out.size() > 5:
+		for i in range(1, out.size()):
+			out[i].title = str(out[i].id)
 	return out
+
+## Full name of the selected tab ("" for the run table).
+func tab_name() -> String:
+	for d in tab_defs():
+		if str(d.id) == score_tab and str(d.id) != "run":
+			return str(d.get("name", ""))
+	return ""
 
 func select_tab(id: String) -> void:
 	for d in tab_defs():
@@ -112,6 +130,32 @@ func tab_hit(pos: Vector2) -> String:
 
 func global_hit(pos: Vector2) -> bool:
 	return GLOBAL_RECT.has_point(pos)
+
+## Called when the background check finds a newer release.
+func show_update(tag: String, url: String, snap: bool) -> void:
+	update_tag = tag; update_url = url; update_snap = snap
+	queue_redraw()
+
+func update_lines() -> Array:
+	return [] if update_tag == "" else Updater.message(update_tag, update_snap)
+
+## Only the non-snap notice is a button (it opens the release page).
+func update_hit(pos: Vector2) -> bool:
+	return update_tag != "" and not update_snap and UPDATE_RECT.has_point(pos)
+
+func _draw_update() -> void:
+	var lines := update_lines()
+	if lines.is_empty():
+		return
+	var r := UPDATE_RECT
+	draw_rect(r, Color(0.05, 0.04, 0.03, 0.72))
+	draw_rect(r, Color(1, 0.78, 0.4, 0.85), false, 2.0)
+	draw_string_outline(ui_font_bold, r.position + Vector2(14, 30), str(lines[0]), HORIZONTAL_ALIGNMENT_LEFT, r.size.x - 28, 26, 6, Color(0, 0, 0, 0.85))
+	draw_string(ui_font_bold, r.position + Vector2(14, 30), str(lines[0]), HORIZONTAL_ALIGNMENT_LEFT, r.size.x - 28, 26, Color(1, 0.88, 0.5))
+	var col := Color(0.95, 0.9, 0.8) if update_snap else Color(0.6, 0.9, 1.0)
+	var size := 18 if update_snap else 22
+	draw_string_outline(ui_font, r.position + Vector2(14, 58), str(lines[1]), HORIZONTAL_ALIGNMENT_LEFT, r.size.x - 28, size, 5, Color(0, 0, 0, 0.85))
+	draw_string(ui_font, r.position + Vector2(14, 58), str(lines[1]), HORIZONTAL_ALIGNMENT_LEFT, r.size.x - 28, size, col)
 
 func _draw_section_head(pos: Vector2, width: float, text: String) -> void:
 	draw_string_outline(ui_font_bold, pos, text, HORIZONTAL_ALIGNMENT_LEFT, width, 20, 5, Color(0, 0, 0, 0.85))
@@ -149,6 +193,10 @@ func _draw_local_scores() -> void:
 		draw_string_outline(ui_font_bold, Vector2(tx, y + 2), str(d.title), HORIZONTAL_ALIGNMENT_CENTER, tw - 4, 16, 4, Color(0, 0, 0, 0.85))
 		draw_string(ui_font_bold, Vector2(tx, y + 2), str(d.title), HORIZONTAL_ALIGNMENT_CENTER, tw - 4, 16, col)
 	y += 28
+	var tn := tab_name()
+	if tn != "":
+		_draw_score_line(Vector2(r.position.x + 24, y - 2), tn.to_upper(), Color(1, 0.78, 0.42), 18)
+		y += 24
 	var rows := current_scores()
 	if rows.is_empty():
 		_draw_score_line(Vector2(r.position.x + 24, y + 8), "No scores yet", Color(0.95, 0.88, 0.75, 0.85))
@@ -234,6 +282,7 @@ func _draw() -> void:
 		draw_string_outline(f, Vector2(380 - hw * 0.5, 866), hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 24, 6, Color(0, 0, 0, 0.8))
 		draw_string(f, Vector2(380 - hw * 0.5, 866), hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 24, Color(0.95, 0.88, 0.75))
 	_draw_local_scores()
+	_draw_update()
 	var credit := "A QuietByte game  ·  v" + version
 	var cf := ui_font
 	var cw := cf.get_string_size(credit, HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x

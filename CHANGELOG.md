@@ -3,6 +3,42 @@
 All notable changes to Firebreak are listed here. Version numbers follow the
 game's public releases.
 
+## 0.7.0 — 3 December 2026
+
+- Three new stages: 7 Night City Ruins (quota 185), 8 Canyon Airfield (200)
+  and 9 Iron Harbour (215), each harder than Volcanic Island Base (more fire,
+  more density). New art made with Grok Imagine; new music, ambience and
+  effects made with ElevenLabs.
+- Night City Ruins: riot-gear riflemen, window and rooftop snipers with a
+  scope glint, RPG teams whose rockets can be shot down, civilians fleeing
+  along the street, and a breach tank that smashes out through a wall and
+  stops the scroll.
+- Canyon Airfield: desert paratroopers, armed airfield buggies, ground crew
+  civilians, and a cargo plane boss with four shootable engines; the hull
+  ignores hits until every engine is out, and the wing rockets come faster as
+  engines die.
+- Iron Harbour: dock riflemen, crane and container snipers, forklift rammers
+  that hit hard if they reach the line, dock-worker civilians, and a patrol
+  cutter on the water with a roof gun and a searchlight. Nobody wades in Iron
+  Harbour.
+- Rayan and Command radio, story beats and boss lines for all three stages.
+- Update notifier: on startup the game asks GitHub, in the background, for the
+  newest Firebreak release (pre-releases included). If a newer vX.Y.Z exists,
+  the title screen shows "Update available: vX.Y.Z". Snap installs are told to
+  run `sudo snap refresh firebreak-game` (snaps also update on their own);
+  other installs get a button that opens the release page. 5 s timeout, at
+  most one check per launch, silent if offline, and an "Update check" toggle
+  in the title menu. It never blocks or delays the game.
+- The facing and placement test suite now covers all nine stages (walkers face
+  their travel, nobody on water or lava, civilians on land only, waders only
+  where designed).
+- Fixes: a Dune Sea machine-gun nest stood on the oasis water (moved onto the
+  sand); radio text shrinks to fit the dialogue plate instead of running off
+  its edge; the title-screen score tabs show stage numbers plus the stage name
+  so nine stages fit.
+- Campaign route: Honour Gate, Storm Jetty and Ember Yard follow (stages
+  10–12, not yet playable).
+
 ## 0.6.0 — 29 November 2026
 
 - Three new stages: 4 Snowbound Pass (quota 140), 5 Mountain Dam (155) and

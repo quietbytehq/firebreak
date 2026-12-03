@@ -11,9 +11,17 @@ const Ground := preload("res://scripts/stage_ground.gd")
 const VIEW_W := 1920.0
 const VIEW_H := 1080.0
 const ENEMY_TYPES := ["rifleman", "mg", "paratrooper", "truck", "heli", "camel", "technical", "sniper", "convoy", "speedboat", "jeep", "pier_gunner", "gunboat", "rusher", "grenadier",
-	"tank", "snowcat", "gunship", "silo", "skier", "abseiler", "turret", "flamer", "drone"]
-## 0.6.0 arena bosses. Each stops the scroll and must be destroyed to clear.
-const BOSS_TYPES := ["gunboat", "tank", "snowcat", "gunship", "silo"]
+	"tank", "snowcat", "gunship", "silo", "skier", "abseiler", "turret", "flamer", "drone",
+	"rpg", "forklift", "breach_tank", "cargo", "cutter"]
+## 0.6.0 arena bosses (0.7.0 adds the breach tank, cargo plane and patrol
+## cutter). Each stops the scroll and must be destroyed to clear.
+const BOSS_TYPES := ["gunboat", "tank", "snowcat", "gunship", "silo", "breach_tank", "cargo", "cutter"]
+## Bosses that drive (or sail) in along a road, stop at a hold point and fight.
+const GROUND_BOSSES := ["tank", "snowcat", "breach_tank", "cargo", "cutter"]
+## Bosses whose "core" parts must all die first; the last core destroys them.
+const CORE_BOSSES := ["silo", "cargo"]
+## 0.7.0 bosses keep moving a little while they hold (harder to pin down).
+const BOSS_WEAVE := {"breach_tank": 70.0, "cargo": 90.0, "cutter": 110.0}
 ## Shootable boss parts in fractions of the drawn sprite box (native facing
 ## right; mirrored with the sprite). "gunner" fires bursts and has its own HP,
 ## "pod" launches rockets, "core" must all die before the silo hull can,
@@ -28,9 +36,21 @@ const BOSS_PARTS := {
 	"silo": [{"id": "left", "kind": "core", "rect": [0.20, 0.10, 0.45, 0.37], "hp": 10.0},
 		{"id": "right", "kind": "core", "rect": [0.76, 0.14, 1.0, 0.36], "hp": 10.0},
 		{"id": "base", "kind": "core", "rect": [0.16, 0.76, 0.48, 0.99], "hp": 12.0}],
+	"breach_tank": [{"id": "mg", "kind": "gunner", "rect": [0.33, 0.17, 0.56, 0.34], "hp": 4.0},
+		{"id": "hatch", "kind": "weak", "rect": [0.19, 0.36, 0.30, 0.49], "hp": 0.0}],
+	# Four propellers: two on the near wing, the far wing's inner prop above
+	# the fuselage and its outer prop beside the nose.
+	"cargo": [{"id": "engine_1", "kind": "core", "rect": [0.32, 0.43, 0.45, 0.66], "hp": 7.0},
+		{"id": "engine_2", "kind": "core", "rect": [0.47, 0.44, 0.60, 0.66], "hp": 7.0},
+		{"id": "engine_3", "kind": "core", "rect": [0.79, 0.38, 0.86, 0.54], "hp": 7.0},
+		{"id": "engine_4", "kind": "core", "rect": [0.86, 0.42, 0.96, 0.66], "hp": 7.0},
+		{"id": "ramp", "kind": "gunner", "rect": [0.18, 0.70, 0.29, 0.98], "hp": 4.0}],
+	"cutter": [{"id": "roof_mg", "kind": "gunner", "rect": [0.49, 0.28, 0.63, 0.44], "hp": 5.0},
+		{"id": "searchlight", "kind": "weak", "rect": [0.39, 0.30, 0.48, 0.44], "hp": 0.0}],
 }
 ## Where each boss sprite is anchored, as a fraction of its height from the top.
-const BOSS_ANCHOR := {"gunboat": 0.86, "tank": 1.0, "snowcat": 1.0, "gunship": 0.5, "silo": 1.0}
+const BOSS_ANCHOR := {"gunboat": 0.86, "tank": 1.0, "snowcat": 1.0, "gunship": 0.5, "silo": 1.0,
+	"breach_tank": 1.0, "cargo": 1.0, "cutter": 0.88}
 ## Air strikes only dent a boss (hull fraction) and half-kill its parts.
 const AIRSTRIKE_BOSS_FRACTION := 0.35
 ## Shootable boss projectiles (they ride the enemy grenade list).
@@ -47,11 +67,15 @@ const SIZES := {
 	"rusher": Vector2(130, 360), "grenadier": Vector2(150, 250),
 	"tank": Vector2(627, 340), "snowcat": Vector2(655, 380), "gunship": Vector2(702, 340), "silo": Vector2(381, 620),
 	"skier": Vector2(240, 300), "abseiler": Vector2(130, 350), "turret": Vector2(200, 240), "flamer": Vector2(150, 360), "drone": Vector2(150, 62),
+	"rpg": Vector2(130, 360), "forklift": Vector2(420, 285),
+	"breach_tank": Vector2(651, 320), "cargo": Vector2(918, 345), "cutter": Vector2(753, 344),
 }
 const BASE_HP := {"rifleman": 1.0, "paratrooper": 1.0, "mg": 3.0, "truck": 14.0, "heli": 16.0, "villager": 1.0, "food": 1.0, "powerup": 1.0, "camel": 1.0, "technical": 11.0, "sniper": 2.0, "convoy": 17.0, "speedboat": 8.0, "jeep": 11.0, "pier_gunner": 3.0, "gunboat": 30.0, "rusher": 2.0, "grenadier": 2.0,
-	"tank": 34.0, "snowcat": 38.0, "gunship": 42.0, "silo": 30.0, "skier": 1.0, "abseiler": 1.0, "turret": 3.0, "flamer": 3.0, "drone": 1.0}
+	"tank": 34.0, "snowcat": 38.0, "gunship": 42.0, "silo": 30.0, "skier": 1.0, "abseiler": 1.0, "turret": 3.0, "flamer": 3.0, "drone": 1.0,
+	"rpg": 2.0, "forklift": 3.0, "breach_tank": 40.0, "cargo": 30.0, "cutter": 44.0}
 const BASE_SCORE := {"rifleman": 100, "paratrooper": 200, "mg": 400, "truck": 1500, "heli": 2500, "food": 50, "powerup": 50, "camel": 200, "technical": 1800, "sniper": 500, "convoy": 2000, "speedboat": 800, "jeep": 1800, "pier_gunner": 400, "gunboat": 2500, "rusher": 200, "grenadier": 300,
-	"tank": 3000, "snowcat": 3200, "gunship": 3500, "silo": 4000, "skier": 250, "abseiler": 250, "turret": 450, "flamer": 450, "drone": 150}
+	"tank": 3000, "snowcat": 3200, "gunship": 3500, "silo": 4000, "skier": 250, "abseiler": 250, "turret": 450, "flamer": 450, "drone": 150,
+	"rpg": 350, "forklift": 600, "breach_tank": 4200, "cargo": 4400, "cutter": 4600}
 const GUNNER_SCORE := 300
 const GUNNER_HP := 2.0
 const HELI_SCALE := 0.75
@@ -65,7 +89,9 @@ const VILLAGER_PENALTY_SCORE := 500
 ## Bonus added on a killing headshot (already a multiple of 10, and applied
 ## after the band multiplier so the total score stays a multiple of 10).
 const HEADSHOT_BONUS := 50
-const HEADSHOT_TYPES := ["rifleman", "paratrooper", "mg", "camel", "sniper", "pier_gunner", "rusher", "grenadier", "skier", "abseiler", "turret", "flamer"]
+const HEADSHOT_TYPES := ["rifleman", "paratrooper", "mg", "camel", "sniper", "pier_gunner", "rusher", "grenadier", "skier", "abseiler", "turret", "flamer", "rpg"]
+## Forklift rammer (Iron Harbour): damage when it reaches the sandbags.
+const FORKLIFT_RAM_DAMAGE := 18.0
 ## RAPID power-up multiplies the carried weapon's fire rate.
 const RAPID_MULT := 1.6
 const SWITCH_TIME := 0.18   # seconds after a weapon swap before it can fire
@@ -482,6 +508,16 @@ func spawn(type: String, band: String = "mid", opts: Dictionary = {}) -> Diction
 			var rule := _ambient_rule(type)
 			e.kind = _weighted(rule.get("kinds", {"ammo": 1.0})) if not rule.is_empty() else ("rice" if type == "food" else "ammo")
 	else:
+		if type == "sniper" and p.x < 0 and not (stage.get("sniper_spots", []) as Array).is_empty():
+			# 0.7.0: snipers sit in painted windows, on rooftops and crane beams.
+			var spot := _pick_sniper_spot()
+			if spot.is_empty():
+				return {}
+			p = Vector2(float(spot.x), float(spot.y))
+			band = str(spot.get("band", "far")); e.band = band
+			e.scale = float(spot.get("scale", band_scale(band)))
+			forced_y = p.y
+			e.spot = int(spot.get("index", -1))
 		if p.x < 0:
 			# Boats, jeeps and other path vehicles are placed on their road,
 			# so they must not hop bands just because no land is in view
@@ -618,9 +654,13 @@ func spawn(type: String, band: String = "mid", opts: Dictionary = {}) -> Diction
 			"silo":
 				e.state = "rise"; e.rise = 0.0; e.facing = 1.0; e.planted = true
 				_init_boss(e)
-			"tank", "snowcat":
+			"tank", "snowcat", "breach_tank", "cargo", "cutter":
 				e.state = "drive"; e.vx = -150.0 * e.scale; e.facing = -1.0
 				_init_boss(e)
+			"rpg":
+				e.state = "rise"; e.rise = 0.0; e.timer = 0.0; e.shots_left = 1
+			"forklift":
+				e.state = "drive"; e.timer = 0.0; e.from = str(opts.get("from", ""))
 			"gunboat":
 				e.state = "hold"; e.vx = 0.0; e.facing = -1.0
 				e.gunner_alive = true; e.gunner_hp = GUNNER_HP; e.burst = 0.0; e.tick = 0.0
@@ -630,13 +670,21 @@ func spawn(type: String, band: String = "mid", opts: Dictionary = {}) -> Diction
 				e.aim2 = 1.6 * float(diff.get("telegraph", 1.0))
 				e.proj_t = 3.0
 		_place_on_path(e)
-		if type in ["tank", "snowcat"] and str(e.get("path", "")) != "":
+		if type in GROUND_BOSSES and str(e.get("path", "")) != "":
 			# Drive in from the right edge and stop at the hold point (never reverse).
 			var bb := Ground.road_bounds(stage, e.path)
-			e.hold_x = clampf(camera_x + VIEW_W * float(stage.get("arena", {}).get("hold_frac", 0.72)), bb.x + 80.0, bb.y - 80.0)
+			var ar2: Dictionary = stage.get("arena", {})
+			e.hold_x = clampf(camera_x + VIEW_W * float(ar2.get("hold_frac", 0.72)), bb.x + 80.0, bb.y - 80.0)
 			e.x = clampf(camera_x + VIEW_W + 380.0, bb.x, bb.y)
+			if ar2.has("emerge_x") and str(ar2.get("type", "")) == type:
+				# Night City: the tank smashes out through the painted wall.
+				e.x = clampf(float(ar2.emerge_x), e.hold_x, bb.y)
+				event.emit("wall_break", {"entity": e, "pos": Vector2(e.x - camera_x, float(ar2.get("emerge_y", e.y)))})
 			e.y = Ground.road_y(stage, e.path, e.x); e.ground_y = e.y
+			e.hold_base = e.hold_x
 			e.facing = -1.0
+		if type == "forklift":
+			_init_forklift(e)
 		if type == "grenadier":
 			_place_on_pier(e)
 		if type == "gunboat":
@@ -651,14 +699,20 @@ func spawn(type: String, band: String = "mid", opts: Dictionary = {}) -> Diction
 			e.ground_y = e.y
 			e.facing = -1.0
 			e.vx = 0.0
-	if type in ["rifleman", "abseiler"]:
+	if type in ["rifleman", "abseiler"] or (type == "paratrooper" and stage.has("para_sprite")):
 		e.skin = str(stage.get("soldier_prefix", ""))
-		# Snowbound Pass: some riflemen wear white camouflage and read faint
-		# against the blizzard until they fire.
-		var camo := float(stage.get("camo_chance", 0.0))
-		if type == "rifleman" and camo > 0.0 and rng.randf() < camo and str(stage.get("camo_prefix", "")) != "":
-			e.skin = str(stage.get("camo_prefix", ""))
-			e.camo = true; e.reveal = 0.0
+	if type == "sniper" and stage.has("sniper_sprite"):
+		e.sprite = str(stage.sniper_sprite)
+	if type == "jeep" and stage.has("jeep_sprite"):
+		e.sprite = str(stage.jeep_sprite)
+	if type == "paratrooper" and stage.has("para_sprite"):
+		e.sprite = str(stage.para_sprite)
+	# Snowbound Pass: some riflemen wear white camouflage and read faint
+	# against the blizzard until they fire.
+	var camo := float(stage.get("camo_chance", 0.0))
+	if type == "rifleman" and camo > 0.0 and rng.randf() < camo and str(stage.get("camo_prefix", "")) != "":
+		e.skin = str(stage.get("camo_prefix", ""))
+		e.camo = true; e.reveal = 0.0
 	if type in BOSS_TYPES:
 		arena_spawned = true
 	if type == "villager":
@@ -825,7 +879,8 @@ func _spawn_from_wave(w: Dictionary) -> void:
 		if w.has(k): opts[k] = w[k]
 	var typ := str(w.type)
 	var caps := {"camel": 2, "technical": 1, "sniper": 2, "speedboat": 2, "jeep": 1, "pier_gunner": 2, "gunboat": 1, "rusher": 3, "grenadier": 2,
-		"tank": 1, "snowcat": 1, "gunship": 1, "silo": 1, "skier": 2, "abseiler": 3, "turret": 3, "flamer": 2, "drone": 6}
+		"tank": 1, "snowcat": 1, "gunship": 1, "silo": 1, "skier": 2, "abseiler": 3, "turret": 3, "flamer": 2, "drone": 6,
+		"rpg": 1, "forklift": 1, "breach_tank": 1, "cargo": 1, "cutter": 1}
 	if caps.has(typ) and count_alive(typ) >= int(caps[typ]):
 		return
 	if opts.get("ice", false):
@@ -1051,7 +1106,9 @@ func _update_entity(e: Dictionary, dt: float) -> void:
 		"rusher": _update_rusher(e, dt)
 		"grenadier": _update_grenadier(e, dt)
 		"gunboat": _update_gunboat(e, dt)
-		"tank", "snowcat": _update_ground_boss(e, dt)
+		"tank", "snowcat", "breach_tank", "cargo", "cutter": _update_ground_boss(e, dt)
+		"rpg": _update_rpg(e, dt)
+		"forklift": _update_forklift(e, dt)
 		"silo": _update_silo(e, dt)
 		"skier": _update_skier(e, dt)
 		"abseiler": _update_abseiler(e, dt)
@@ -1307,6 +1364,14 @@ func _update_boss_weapon(e: Dictionary, dt: float) -> void:
 			# The bow autocannon lobs shells only while its gunner lives.
 			n = 1 if e.get("gunner_alive", false) else 0; every = 5.2
 		"snowcat": every = 4.0
+		"breach_tank": every = 3.6
+		"cargo":
+			# Wing rocket rails fire while any engine still turns.
+			# Fewer engines left: the survivors spin up and the volleys come faster.
+			var cores := boss_parts_alive(e, "core")
+			kind = "rocket"; n = 2 if cores > 0 else 0; every = 4.6 - 0.45 * float(4 - cores)
+		"cutter":
+			n = 2; every = 4.2
 		"gunship":
 			kind = "rocket"; n = 2 * boss_parts_alive(e, "pod"); every = 4.8
 		"silo":
@@ -1326,7 +1391,8 @@ func _update_boss_weapon(e: Dictionary, dt: float) -> void:
 	event.emit("boss_fire", {"entity": e, "kind": kind, "count": n})
 
 ## World point where a boss's heavy weapon fires from (cannon tip, pod, head).
-const BOSS_MUZZLE := {"tank": [1.0, 0.32], "snowcat": [0.79, 0.09], "gunship": [0.24, 0.80], "silo": [0.5, 0.08], "gunboat": [0.33, 0.30]}
+const BOSS_MUZZLE := {"tank": [1.0, 0.32], "snowcat": [0.79, 0.09], "gunship": [0.24, 0.80], "silo": [0.5, 0.08], "gunboat": [0.33, 0.30],
+	"breach_tank": [0.99, 0.45], "cargo": [0.62, 0.48], "cutter": [0.80, 0.55]}
 func boss_muzzle(e: Dictionary) -> Vector2:
 	var box := boss_box(e)
 	var m: Array = BOSS_MUZZLE.get(str(e.type), [0.5, 0.3])
@@ -1349,7 +1415,14 @@ func _update_ground_boss(e: Dictionary, dt: float) -> void:
 		var hold := float(e.get("hold_x", camera_x + VIEW_W * 0.72))
 		e.x = maxf(hold, e.x + e.vx * dt)
 		if e.x <= hold + 0.5:
-			e.state = "hold"; e.vx = 0.0
+			e.state = "hold"; e.vx = 0.0; e.hold_t = 0.0
+	elif e.state == "hold" and BOSS_WEAVE.has(str(e.type)):
+		# Slow weave around the hold point (starts at zero offset, no jump).
+		e.hold_t = float(e.get("hold_t", 0.0)) + dt
+		var base := float(e.get("hold_base", e.get("hold_x", e.x)))
+		var nx := base + sin(float(e.hold_t) * 0.55) * float(BOSS_WEAVE[str(e.type)])
+		var bb2 := Ground.road_bounds(stage, name) if name != "" else Vector2(-INF, INF)
+		e.x = clampf(nx, bb2.x + 40.0, bb2.y - 40.0) if bb2.x >= 0.0 else nx
 	e.facing = -1.0
 	if name != "":
 		var gy := Ground.road_y(stage, name, e.x)
@@ -1726,7 +1799,7 @@ func _update_pickup(e: Dictionary, dt: float) -> void:
 
 func _enemy_fire(e: Dictionary, chance_mult: float, damage_override: float = -1.0) -> void:
 	var info := band_info(e.band)
-	if e.type in ["mg", "truck", "technical", "convoy", "sniper", "jeep", "speedboat", "pier_gunner", "gunboat", "turret", "tank", "snowcat", "silo"]:
+	if e.type in ["mg", "truck", "technical", "convoy", "sniper", "jeep", "speedboat", "pier_gunner", "gunboat", "turret", "silo"] or e.type in GROUND_BOSSES:
 		info = band_info("mid") if e.scale < 0.75 else band_info("near")
 	elif e.type in ["heli", "gunship", "drone"]:
 		info = band_info("mid")
@@ -1744,9 +1817,9 @@ func _enemy_fire(e: Dictionary, chance_mult: float, damage_override: float = -1.
 ## Inside the dead zone near the centre the front pose already points straight
 ## at the camera, so the last facing is kept (no flicker while the camera scrolls).
 const FACE_DEADZONE := 80.0
-const FACING_TYPES := ["rifleman", "paratrooper", "mg", "sniper", "pier_gunner", "rusher", "grenadier", "abseiler", "turret"]
+const FACING_TYPES := ["rifleman", "paratrooper", "mg", "sniper", "pier_gunner", "rusher", "grenadier", "abseiler", "turret", "rpg"]
 ## Figures that walk or ski face their travel direction instead (0.6.0).
-const WALKER_TYPES := ["villager", "rusher", "skier", "flamer", "camel"]
+const WALKER_TYPES := ["villager", "rusher", "skier", "flamer", "camel", "forklift"]
 
 func face_player(e: Dictionary) -> void:
 	if not (e.type in FACING_TYPES) or e.state == "dying": return
@@ -1814,10 +1887,15 @@ func hitbox(e: Dictionary) -> Rect2:
 			return Rect2(e.x - w * 0.4, e.y - h, w * 0.8, h * 0.62)
 		"gunboat":
 			return Rect2(e.x - w * 0.5, e.y - h * 0.86, w, h * 0.86)
-		"truck", "technical", "convoy", "jeep", "speedboat":
+		"truck", "technical", "convoy", "jeep", "speedboat", "forklift":
 			return Rect2(e.x - w * 0.5, e.y - h, w, h * 0.92)
-		"tank", "snowcat":
+		"tank", "snowcat", "breach_tank":
 			return Rect2(e.x - w * 0.48, e.y - h * 0.96, w * 0.96, h * 0.94)
+		"cargo":
+			# Fuselage and engines, not the wing tips or the tail fin.
+			return Rect2(e.x - w * 0.42, e.y - h * 0.72, w * 0.86, h * 0.68)
+		"cutter":
+			return Rect2(e.x - w * 0.47, e.y - h * 0.84, w * 0.94, h * 0.84)
 		"gunship":
 			return Rect2(e.x - w * 0.46, e.y - h * 0.32, w * 0.9, h * 0.8)
 		"silo":
@@ -1841,7 +1919,7 @@ func is_hittable(e: Dictionary) -> bool:
 	if e.state == "dying" or e.state == "crash": return false
 	if e.type == "rifleman" and e.rise < 0.25: return false
 	if e.type == "silo" and e.rise < 0.5: return false
-	if e.type in ["tank", "snowcat", "gunship"] and e.state in ["drive", "fly"] and (e.x - camera_x) > VIEW_W - 40.0: return false
+	if (e.type in GROUND_BOSSES or e.type == "gunship") and e.state in ["drive", "fly"] and (e.x - camera_x) > VIEW_W - 40.0: return false
 	return true
 
 ## Finds the entity under a screen point. Falling pickups are checked first,
@@ -1931,7 +2009,7 @@ func damage_entity(e: Dictionary, amount: float, screen_pos: Vector2, blast: boo
 		if r < 0.0:
 			return
 		amount = r
-	if e.type == "silo":
+	if e.type in CORE_BOSSES:
 		if boss_parts_alive(e, "core") > 0:
 			event.emit("hit", {"entity": e, "pos": screen_pos, "armour": true})
 			return
@@ -2010,7 +2088,7 @@ func damage_entity(e: Dictionary, amount: float, screen_pos: Vector2, blast: boo
 			_add_score(award, screen_pos)
 			add_cash(cash_for(e), screen_pos, "kill")
 			event.emit("kill", {"entity": e, "pos": screen_pos, "headshot": head})
-			if e.type in ["truck", "mg", "technical", "convoy", "sniper", "jeep", "speedboat", "pier_gunner", "gunboat", "turret", "tank", "snowcat", "silo", "drone"]:
+			if e.type in ["truck", "mg", "technical", "convoy", "sniper", "jeep", "speedboat", "pier_gunner", "gunboat", "turret", "tank", "snowcat", "silo", "drone", "forklift", "breach_tank", "cargo", "cutter"]:
 				event.emit("explosion", {"pos": Vector2(e.x - camera_x, e.y - e.size.y * e.scale * 0.4), "radius": 160.0 * e.scale + 60.0, "harmless": true})
 			if e.type in BOSS_TYPES:
 				for pt in e.get("parts", []): pt.alive = false
@@ -2040,8 +2118,8 @@ func _damage_boss_parts(e: Dictionary, amount: float, screen_pos: Vector2, blast
 		if float(p.hp) <= 0.0:
 			_kill_part(e, p, screen_pos)
 		if not blast:
-			if e.type == "silo" and boss_parts_alive(e, "core") == 0:
-				# Last core out: the launcher goes up with it.
+			if e.type in CORE_BOSSES and boss_parts_alive(e, "core") == 0:
+				# Last core out: the launcher (or the last engine) takes the boss with it.
 				e.hp = 0.0
 				return 0.0
 			return -1.0
@@ -2207,7 +2285,7 @@ func airstrike_impact() -> Array:
 				if pt.alive and pt.kind != "weak":
 					pt.hp = float(pt.hp) - float(pt.max) * 0.5
 					if float(pt.hp) <= 0.0: _kill_part(e, pt, c)
-			if not (e.type == "silo" and boss_parts_alive(e, "core") > 0):
+			if not (e.type in CORE_BOSSES and boss_parts_alive(e, "core") > 0):
 				damage_entity(e, float(e.max_hp) * AIRSTRIKE_BOSS_FRACTION, c, false, true)
 			points.append(c)
 			continue
@@ -2220,6 +2298,87 @@ func airstrike_impact() -> Array:
 		points.append(Vector2(160.0 + i * 320.0 + rng.randf_range(-60.0, 60.0), rng.randf_range(640.0, 980.0)))
 	event.emit("airstrike_impact", {"points": points})
 	return points
+
+# ---------------------------------------------------------------- 0.7.0 enemies
+## Free sniper spot (window, rooftop or crane beam) inside the view, or {}.
+func _pick_sniper_spot() -> Dictionary:
+	var spots: Array = stage.get("sniper_spots", [])
+	var taken := {}
+	for o in entities:
+		if o.type == "sniper" and o.state != "dying":
+			taken[int(o.get("spot", -1))] = true
+	var options := []
+	for i in spots.size():
+		var sx := float(spots[i].x) - camera_x
+		if sx < 140.0 or sx > VIEW_W - 140.0 or taken.has(i):
+			continue
+		options.append(i)
+	if options.is_empty():
+		return {}
+	var pick: int = options[rng.randi() % options.size()]
+	var d: Dictionary = (spots[pick] as Dictionary).duplicate()
+	d.index = pick
+	return d
+
+## RPG trooper (Night City): rises from cover, aims for a long telegraph,
+## fires one shootable rocket at the player and ducks away.
+func _update_rpg(e: Dictionary, dt: float) -> void:
+	match e.state:
+		"rise":
+			e.rise = minf(1.0, e.rise + dt / 0.4)
+			if e.rise >= 1.0:
+				e.state = "aim"; e.timer = 1.2 * float(diff.get("telegraph", 1.0)) + 0.5
+		"aim":
+			e.timer -= dt
+			if e.timer <= 0.0:
+				_fire_rpg(e)
+				e.state = "recover"; e.timer = 0.8
+		"recover":
+			e.timer -= dt
+			if e.timer <= 0.0:
+				e.state = "duck"
+		"duck":
+			e.rise = maxf(0.0, e.rise - dt / 0.35)
+			if e.rise <= 0.0:
+				e.escaped = true; entities.erase(e)
+
+func _fire_rpg(e: Dictionary) -> void:
+	var spec: Dictionary = PROJECTILES.rocket
+	var from := Vector2(e.x + e.facing * 20.0 * e.scale, e.y - e.size.y * e.scale * 0.8)
+	enemy_nades.append({"from": from, "to_screen": fire_target(e, true), "t": 0.0, "dur": float(spec.dur),
+		"hp": 1, "state": "fly", "arc": float(spec.arc), "kind": "rocket", "damage": float(spec.damage)})
+	e.muzzle = 0.25
+	event.emit("rpg_fire", {"entity": e, "pos": Vector2(from.x - camera_x, from.y)})
+
+## Forklift rammer (Iron Harbour): drives along the dock toward the middle of
+## the view and rams the sandbags (heavy damage) unless it is stopped first.
+func _init_forklift(e: Dictionary) -> void:
+	var from_r := rng.randf() < 0.5 if e.get("from", "") == "" else str(e.from) == "right"
+	var road := str(e.get("path", ""))
+	var b := Ground.road_bounds(stage, road) if road != "" else Vector2(-1, -1)
+	var lo := camera_x - 160.0
+	var hi := camera_x + VIEW_W + 160.0
+	if b.x >= 0.0:
+		lo = maxf(lo, b.x); hi = minf(hi, b.y)
+	e.x = hi if from_r else lo
+	e.vx = (-1.0 if from_r else 1.0) * rng.randf_range(230.0, 280.0) * e.scale
+	e.facing = -1.0 if from_r else 1.0
+	e.target_x = camera_x + VIEW_W * rng.randf_range(0.42, 0.58)
+	if road != "":
+		e.y = Ground.road_y(stage, road, e.x); e.ground_y = e.y
+
+func _update_forklift(e: Dictionary, dt: float) -> void:
+	_follow_path(e, dt)
+	if e.path == "":
+		e.x += e.vx * dt
+	e.facing = -1.0 if e.vx < 0.0 else 1.0
+	var tx := float(e.get("target_x", camera_x + VIEW_W * 0.5))
+	if (e.vx < 0.0 and e.x <= tx) or (e.vx > 0.0 and e.x >= tx):
+		# Rams the line: heavy hit, the forklift goes up, no kill credit.
+		damage_player(FORKLIFT_RAM_DAMAGE * float(diff.get("damage", 1.0)), e)
+		event.emit("forklift_ram", {"entity": e, "pos": Vector2(e.x - camera_x, e.y)})
+		event.emit("explosion", {"pos": Vector2(e.x - camera_x, e.y - e.size.y * e.scale * 0.4), "radius": 200.0 * e.scale + 60.0, "harmless": true})
+		e.escaped = true; entities.erase(e)
 
 # ---------------------------------------------------------------- QA helpers
 ## Jumps the timeline forward (used by QA captures). Skipped waves are not spawned.

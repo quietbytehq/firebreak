@@ -18,7 +18,7 @@ var story_index := 0
 var said_low_health := false
 var said_low_ammo := false
 ## Arena bosses (kept in step with StageSim.BOSS_TYPES).
-const BOSS_TYPES := ["gunboat", "tank", "snowcat", "gunship", "silo"]
+const BOSS_TYPES := ["gunboat", "tank", "snowcat", "gunship", "silo", "breach_tank", "cargo", "cutter"]
 var said_boss := false
 var said_boss_down := false
 var hint_pending := false

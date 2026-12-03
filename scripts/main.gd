@@ -13,6 +13,7 @@ const AudioBank := preload("res://scripts/audio.gd")
 const SpriteArt := preload("res://scripts/sprite_art.gd")
 const Dialogue := preload("res://scripts/dialogue.gd")
 const TitleScreen := preload("res://scripts/title_screen.gd")
+const UpdaterScript := preload("res://scripts/updater.gd")
 const ResultPortrait := preload("res://scripts/result_portrait.gd")
 const ScreenFx := preload("res://shaders/screen_fx.gdshader")
 const Weapons := preload("res://scripts/weapons.gd")
@@ -45,6 +46,7 @@ var ui_layer: CanvasLayer
 var menu_root: Control
 var title_bg: TextureRect
 var title_screen: Node2D
+var updater: Node
 var briefing: Node2D
 var travel_map: Node2D
 var briefing_kind := "play"    # play | story
@@ -134,6 +136,11 @@ func _ready() -> void:
 	travel_map = TravelMapScreen.new(); travel_map.visible = false; bg_layer.add_child(travel_map)
 	travel_map.finished.connect(_on_travel_map_finished)
 	_build_theme()
+	updater = UpdaterScript.new(); add_child(updater)
+	updater.update_found.connect(func(tag: String, url: String): title_screen.show_update(tag, url, UpdaterScript.is_snap()))
+	# Background release check: once per launch, never in QA or headless runs.
+	if qa.is_empty() and DisplayServer.get_name() != "headless":
+		updater.start(bool(settings.get("update_check", true)))
 	if not qa.is_empty() and not DisplayServer.get_name() == "headless":
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
 	elif bool(settings.fullscreen) and DisplayServer.get_name() != "headless":
@@ -359,6 +366,11 @@ func _on_sim_event(name: String, d: Dictionary) -> void:
 				"shell": audio.play_first(["tank_cannon", "explosion"], -4.0)
 				"rocket", "missile": audio.play_first(["missile_launch", "grenade_throw"], -4.0)
 		"ice_crack": audio.play_first(["ice_crack", "bricks"], -3.0)
+		"rpg_fire": audio.play_first(["rpg_launch", "missile_launch"], -3.0, randf_range(0.95, 1.05))
+		"wall_break":
+			audio.play_first(["wall_break", "bricks"], 0.0)
+			audio.play("explosion", -4.0, 0.9)
+		"forklift_ram": audio.play_first(["bricks", "explosion"], -2.0)
 		"flamer_flare": audio.play_first(["flame_burst", "fire"], -12.0, 1.3)
 		"flame": audio.play_first(["flame_burst", "explosion"], -3.0)
 		"spawn":
@@ -367,6 +379,10 @@ func _on_sim_event(name: String, d: Dictionary) -> void:
 				audio.play_first(["truck_dune", "truck_engine"], -6.0)
 			elif d.entity.type == "jeep":
 				audio.play("jeep_idle", -6.0)
+			elif d.entity.type == "forklift":
+				audio.play_first(["forklift_engine", "truck_engine"], -6.0)
+			elif d.entity.type == "cutter":
+				audio.play_first(["cutter_horn", "gunboat_engine"], -4.0)
 			elif d.entity.type == "speedboat":
 				audio.play("speedboat_loop", -8.0)
 			elif d.entity.type == "gunboat":
@@ -402,9 +418,17 @@ func _update_loops() -> void:
 	var tank_near := false
 	var rotor_boss := false
 	var drones := false
+	var props := false
+	var forklift_near := false
 	for e in sim.entities:
-		if e.type in ["tank", "snowcat"] and e.state != "dying":
+		if e.type in ["tank", "snowcat", "breach_tank"] and e.state != "dying":
 			tank_near = true
+		if e.type == "cargo" and e.state != "dying":
+			props = true
+		if e.type == "forklift" and e.state != "dying":
+			forklift_near = true
+		if e.type == "cutter" and e.state != "dying":
+			gunboat_near = true
 		if e.type == "gunship" and e.state in ["fly", "hover", "strafe"]:
 			rotor_boss = true
 		if e.type == "drone" and e.state != "dying":
@@ -425,6 +449,10 @@ func _update_loops() -> void:
 	else: audio.loop_off("tank_engine")
 	if drones: audio.loop_on("drone_buzz", -14.0)
 	else: audio.loop_off("drone_buzz")
+	if props: audio.loop_on("prop_engine", -8.0)
+	else: audio.loop_off("prop_engine")
+	if forklift_near: audio.loop_on("forklift_engine", -10.0)
+	else: audio.loop_off("forklift_engine")
 	heli_near = heli_near or rotor_boss
 	if heli_near: audio.loop_on("helicopter_rotor", -6.0)
 	else: audio.loop_off("helicopter_rotor")
@@ -552,6 +580,8 @@ func _unhandled_input(event: InputEvent) -> void:
 				title_screen.select_tab(tab); get_viewport().set_input_as_handled(); return
 			if title_screen.global_hit(event.position):
 				open_global_scores(); get_viewport().set_input_as_handled(); return
+			if title_screen.update_hit(event.position):
+				open_release_page(); get_viewport().set_input_as_handled(); return
 		if event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_F1:
 			show_briefing("story"); get_viewport().set_input_as_handled(); return
 		if not title_menu_open and _is_press(event):
@@ -876,6 +906,13 @@ func open_global_scores() -> void:
 	# Opens the public board in the system browser. Never fetch the host from here.
 	Online.open_site()
 
+func open_release_page() -> void:
+	UpdaterScript.open_release(title_screen.update_url)
+
+func set_update_check(on: bool) -> void:
+	settings.update_check = on
+	Scores.save_settings(settings)
+
 func open_title_menu() -> void:
 	title_menu_open = true
 	title_screen.press_start = false
@@ -889,6 +926,11 @@ func open_title_menu() -> void:
 	_button(box, "Store", func(): show_store("title"))
 	_button(box, "Controls", func(): show_controls("title"))
 	_button(box, "Fullscreen (F11)", toggle_fullscreen)
+	if title_screen.update_tag != "" and not title_screen.update_snap:
+		_button(box, "Get " + title_screen.update_tag, open_release_page)
+	var upd_btn := _button(box, "", func(): pass)
+	upd_btn.text = "Update check: " + ("ON" if bool(settings.get("update_check", true)) else "OFF")
+	upd_btn.pressed.connect(func(): set_update_check(not bool(settings.get("update_check", true))); upd_btn.text = "Update check: " + ("ON" if settings.update_check else "OFF"))
 	_button(box, "Quit", func(): get_tree().quit())
 	_label(box, "F1  Story briefing", 24, Color(1, 0.88, 0.62, 0.85))
 	_focus_first(box)
@@ -1043,7 +1085,8 @@ func show_result() -> void:
 		elif sim.end_reason == "boss":
 			var boss_reason := {"gunboat": "The cannon speedboat is sunk", "tank": "The desert tank is destroyed",
 				"snowcat": "The armoured snowcat is destroyed", "gunship": "The gunship is shot down",
-				"silo": "The missile launcher is destroyed"}
+				"silo": "The missile launcher is destroyed", "breach_tank": "The breach tank is destroyed",
+				"cargo": "The cargo plane never takes off", "cutter": "The patrol cutter is sunk"}
 			reason = str(boss_reason.get(str(sim.stage.get("arena", {}).get("type", "")), "The boss is destroyed"))
 		else:
 			reason = "You held the line until the timer ran out"

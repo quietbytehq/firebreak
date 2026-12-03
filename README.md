@@ -4,15 +4,18 @@
 
 An Operation Wolf-style gallery shooter for Linux by QuietByte. Hold your position as the
 battlefield pans slowly across a jungle river village at dusk, a high-noon desert, a
-Caribbean bay at golden hour, a snowbound mountain pass, a great dam and a volcanic island
-base: shoot riflemen, machine-gun nests, ski troops, abseilers, flamethrower troops and drones,
-take down a tank, a cannon speedboat, a snowcat, a gunship and a missile silo, spare the
-civilians, and shoot falling food and supplies.
+Caribbean bay at golden hour, a snowbound mountain pass, a great dam, a volcanic island
+base, a burning city at night, a canyon airfield and a rain-soaked harbour: shoot riflemen,
+machine-gun nests, ski troops, abseilers, flamethrower troops, drones, snipers and RPG teams,
+take down a tank, a cannon speedboat, a snowcat, a gunship, a missile silo, a breach tank, a
+four-engine cargo plane and a patrol cutter, spare the civilians, and shoot falling food and
+supplies.
 
-**Version 0.6.0 — early development build.** Stages 1 to 6 of a planned twelve (River Village,
-Dune Sea, Coral Coast, Snowbound Pass, Mountain Dam and Volcanic Island Base), with painted
-character sprites, an enemy helicopter (stage 1), arena bosses from stage 2 on (desert tank,
-cannon speedboat, armoured snowcat, gunship, missile silo), grenades and air strikes, a
+**Version 0.7.0 — early development build.** Stages 1 to 9 of a planned twelve (River Village,
+Dune Sea, Coral Coast, Snowbound Pass, Mountain Dam, Volcanic Island Base, Night City Ruins,
+Canyon Airfield and Iron Harbour), with painted character sprites, an enemy helicopter
+(stage 1), arena bosses from stage 2 on (desert tank, cannon speedboat, armoured snowcat,
+gunship, missile silo, breach tank, cargo plane, patrol cutter), grenades and air strikes, a
 Rayan title screen, music, sound effects and voice lines. Enemies face and fire at you (0.2.1). 0.3.0: ink
 outlines on every character, the helicopter and pickups; 19 original weapons in a 3-slot
 loadout (pistol, primary, special) with their own magazines and fire sounds; cash and a Store.
@@ -27,11 +30,11 @@ scores added up across a run.
 
 ## Play
 
-Download Linux packages from [GitHub Releases](https://github.com/quietbytehq/firebreak/releases): the `Firebreak-0.6.0-linux-x86_64.tar.gz` archive (extract it and run `Firebreak/play.sh`), a `.deb`, and an AppImage. Confirm the files against `SHA256SUMS-0.6.0`. Godot is not required to play the exported build. OpenGL 3.3-compatible graphics are required. The archive launcher selects native Wayland on a Wayland desktop.
+Download Linux packages from [GitHub Releases](https://github.com/quietbytehq/firebreak/releases): the `Firebreak-0.7.0-linux-x86_64.tar.gz` archive (extract it and run `Firebreak/play.sh`), a `.deb`, and an AppImage. Confirm the files against `SHA256SUMS-0.7.0`. Godot is not required to play the exported build. OpenGL 3.3-compatible graphics are required. The archive launcher selects native Wayland on a Wayland desktop.
 
 A Snap Store package named `firebreak-game` is set up in this repository. Once it is published you can install it with `snap install firebreak-game`. A Windows zip may also be attached to the GitHub release for testing; it has not been run on Windows and is not supported.
 
-From this source tree, run `./tools/build-linux.sh` once, then `./play.sh`. The game starts fullscreen; F11 toggles windowed mode. This is an early development build (stages 1 and 2 of a planned twelve); public tags are marked as pre-release until later stages ship.
+From this source tree, run `./tools/build-linux.sh` once, then `./play.sh`. The game starts fullscreen; F11 toggles windowed mode. This is an early development build (stages 1 to 9 of a planned twelve); public tags are marked as pre-release until later stages ship.
 
 ## How it plays
 
@@ -103,6 +106,16 @@ settings, the local top-ten scores and your cash, weapons and ammo are saved in 
   and back-blast points in `data/fp_weapons.json`).
 - QA results: `QA_REPORT.md`. Changes by version: `CHANGELOG.md`.
 
+## Update notice
+
+On startup the game makes one background request to the GitHub releases list for
+quietbytehq/firebreak (pre-releases included). If a newer version is out, the title screen
+shows "Update available: vX.Y.Z". In the snap it tells you to run
+`sudo snap refresh firebreak-game` (snaps also update automatically); otherwise a button opens
+the release page in your browser. The check gives up after 5 seconds, runs at most once per
+launch, says nothing if you are offline, never delays the game, and sends no player data. Turn
+it off with "Update check" in the title menu.
+
 ## Global top 100
 
 After a qualifying run (2,000 points or more) you can post your name and campaign score to
@@ -121,6 +134,7 @@ eleven new Rayan catchphrases that unlock as you clear stages.
 
 0.3.5: Rayan is blended into the mission-failed and stage-clear screens (feathered cut-out, grading and a left vignette) instead of sitting in a hard rectangle. Bullet tracers are gone; the barrel now throws a bigger flash, sparks and a puff of smoke on every shot. Rocket and grenade trails are a little softer.
 
+0.7.0: Stages 7 Night City Ruins, 8 Canyon Airfield and 9 Iron Harbour are playable: window snipers, RPG teams, a breach tank through a wall, paratroopers and buggies on the runway, a cargo plane with four engines to shoot out, forklift rammers and a patrol cutter. A title-screen update notice tells you when a newer release is out.
 0.6.0: Stages 4 Snowbound Pass, 5 Mountain Dam and 6 Volcanic Island Base are playable, each with new enemies, civilians and a boss that stops the scroll (armoured snowcat, gunship, missile silo). Dune Sea now ends with a desert tank and Coral Coast with a cannon speedboat. Everyone faces the way they walk, and nobody stands on lava or walks in water unless they are wading.
 0.5.1: The GLOBAL SCORES link opens the public board in the default browser (including from the snap, via the desktop portal). The air strike (E / middle-click, or the HUD panel) is fixed so leftover menu focus cannot swallow the key, with a first-time on-screen hint. Stages have more radio and Rayan text (no new voice). Coral Coast adds a machete rusher and a pier grenadier whose grenades can be shot in the air. Stage 1 and Coral Coast enemy sticker outlines are consistent.
 0.5.0: Stage 3, Coral Coast, is playable (golden-hour Caribbean bay, gang riflemen, pier gunners, weaving speedboats, a beach jeep, and a gunboat arena boss). After Dune Sea the travel map continues into Coral Coast; clearing it previews Iron Harbour as coming soon. Stage 3 music and bay effects are third-party CC0 recordings (see NOTICE).
@@ -129,9 +143,10 @@ eleven new Rayan catchphrases that unlock as you clear stages.
 0.3.7: One START button (the briefing plays the first time, and can be rewatched with F1 or from pause). Near enemies stand above the bottom HUD. A spoken “FIREBREAK!” calls over the title music once per launch. The title shows this computer’s high scores and a GLOBAL SCORES link that opens the public board. The briefing panel fades into the map. The app icon is a flaming gold F, with a quieter Rayan bust and a generic Kalash-style rifle behind it, readable at small sizes. Linux packages and a Snap Store pipeline (`firebreak-game`) are included.
 0.3.6: A cinematic title theme plays from launch. The opening briefing and a travel map for the Ember Ring campaign are in the game. The top HUD uses military plates, icons and the Barlow Condensed typeface. Stage 2 is still not playable.
 
-## Known limitations (0.6.0)
+## Known limitations (0.7.0)
 
-- Only stages 1 to 6 are playable; stages 7–12 are planned.
+- Only stages 1 to 9 are playable; stages 10–12 are planned.
+- Canyon Airfield has no stage theme of its own yet; it plays your chosen music track.
 - The stage 1 supply truck is still drawn in code. Stage 2 vehicles use painted sprites. The ElevenLabs plan behind the older audio is not yet confirmed
   (see `NOTICE`).
 - Tested on Linux x86-64 with Intel Mesa graphics only. No physical gamepad was tested.

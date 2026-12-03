@@ -1,7 +1,7 @@
 {
   "title": "Firebreak",
-  "version": "0.6.0",
-  "note": "Twelve stages are planned. Stages 1 to 6 are playable (0.6.0); later environments follow.",
+  "version": "0.7.0",
+  "note": "Twelve stages are planned. Stages 1 to 9 are playable (0.7.0); later environments follow.",
   "difficulty": {
     "accuracy": {
       "base": 0.4,
@@ -109,11 +109,11 @@
     },
     {
       "number": 7,
-      "id": "iron_harbour",
-      "name": "Iron Harbour",
-      "file": "",
-      "playable": false,
-      "brief": "A rusted industrial port in dirty weather. Cranes, freighters and warehouses.",
+      "id": "night_city",
+      "name": "Night City Ruins",
+      "file": "res://data/stages/stage_07.json",
+      "playable": true,
+      "brief": "A bombed-out city at night. Snipers in the windows, rockets from the rubble and a tank behind the wall.",
       "map": [
         0.678,
         0.49
@@ -121,11 +121,11 @@
     },
     {
       "number": 8,
-      "id": "night_market",
-      "name": "Night Market",
-      "file": "",
-      "playable": false,
-      "brief": "A dense old city after dark. Alleys, rooftops and lantern-lit stalls.",
+      "id": "canyon_airfield",
+      "name": "Canyon Airfield",
+      "file": "res://data/stages/stage_08.json",
+      "playable": true,
+      "brief": "A desert airstrip between red cliffs. Paratroopers, armed buggies and a cargo plane trying to take off.",
       "map": [
         0.838,
         0.605
@@ -133,11 +133,11 @@
     },
     {
       "number": 9,
-      "id": "blackout_city",
-      "name": "Blackout City",
-      "file": "",
-      "playable": false,
-      "brief": "A darkened coastal capital. Street grids and tracer fire in the sky.",
+      "id": "iron_harbour",
+      "name": "Iron Harbour",
+      "file": "res://data/stages/stage_09.json",
+      "playable": true,
+      "brief": "A rusted port in the rain. Crane snipers, forklift rammers and a patrol cutter at the berth.",
       "map": [
         0.615,
         0.575

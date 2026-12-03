@@ -39,15 +39,17 @@ func run() -> void:
 	check(s3.get("name", "") == "Coral Coast", "stage 3 is Coral Coast")
 	var p3 := StageData.validate(s3)
 	check(p3.is_empty(), "stage 3 validates: " + str(p3))
-	for n in [4, 5, 6]:
+	for n in [4, 5, 6, 7, 8, 9]:
 		var sn := StageData.load_stage(n)
 		check(not sn.is_empty() and StageData.validate(sn).is_empty(), "stage %d loads and validates" % n)
-	check(StageData.load_stage(7).is_empty(), "unbuilt stages from 7 on are not playable yet")
+	check(StageData.load_stage(10).is_empty(), "unbuilt stages from 10 on are not playable yet")
 	check(str(StageData.stage_entry(2).get("name", "")) == "Dune Sea", "stage 2 is named Dune Sea")
 	check(StageData.next_playable(1) == 2, "next playable after stage 1 is Dune Sea")
 	check(StageData.next_playable(2) == 3, "next playable after stage 2 is Coral Coast")
 	check(StageData.next_playable(3) == 4, "next playable after Coral Coast is Snowbound Pass")
-	check(StageData.next_playable(6) == 0, "no playable stage after Volcanic Island Base yet")
+	check(StageData.next_playable(6) == 7, "next playable after Volcanic Island Base is Night City Ruins")
+	check(StageData.next_playable(8) == 9, "next playable after Canyon Airfield is Iron Harbour")
+	check(StageData.next_playable(9) == 0, "no playable stage after Iron Harbour yet")
 	var prev := StageData.difficulty(1)
 	for n in range(2, 13):
 		var d := StageData.difficulty(n)

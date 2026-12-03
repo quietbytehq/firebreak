@@ -1,3 +1,27 @@
+# CHECKPOINT — Firebreak 0.7.0 (in progress)
+
+Updated: 2026-12-03 (PKT, UTC+5). Built on the box in `/workspace/fb_git` on top of 0.6.0
+commit d4430cb (tag v0.6.0, object 83b61f9 — published, never move). Laptop check: its
+origin/main is d4430cb and origin has v0.6.0, so 0.6.0 is pushed. Nothing pushed for 0.7.0.
+
+## Phases
+1. Panoramas — done. Stage 7 Night City Ruins (concept as approved). Stage 8 Canyon Airfield:
+   a straight grey taxiway with white edge lines composited along the whole width behind the
+   sandbags (rows 674–754 of 1080) so the runway edge is clear. Stage 9 Iron Harbour: the quay
+   wall is one straight line with no step at x~1200, the dock strip is widened (rows 591–744),
+   and the right berth is open water (the painted boat removed) for the patrol cutter.
+   Exported as 3840x1080 jpg to `assets/backgrounds/{night_city,canyon_airfield,iron_harbour}.jpg`.
+   Work files: `/workspace/firebreak_work/v070/pan/`.
+2. Sprites — done. 55 unit entries + 5 vehicles/bosses from Grok Imagine (`/workspace/firebreak_art_v070/process_v070.py`, metas merged by `merge_meta.py`). Buggy re-anchored at the wheels.
+3. Code and stages — done. stage_07/08/09.json (`gen_stages_070.py`), RPG troopers, forklift rammers, planted snipers (spots re-picked on the panoramas with `spotgrid.py`), breach tank / cargo plane (4 engine cores, faster volleys as engines die) / patrol cutter; campaign 0.7.0 with stages 1–9 playable; dialogue for 7–9; radio text shrinks to fit the plate; title score tabs become numbers. Fixed: Dune Sea MG stood on the oasis water (moved to x1400), a camo indent regression, Canyon shimmer 250x too strong.
+4. Update notifier — done. `scripts/updater.gd` (GitHub releases of quietbytehq/firebreak, pre-releases included, 5 s timeout, once per launch, silent on failure, settings toggle "Update check"), title notice (snap: `sudo snap refresh firebreak-game`; else OPEN RELEASE PAGE button via Online.open_site). `tests/test_updater.gd`.
+5. Tests — test_stages_060 runs facing/placement on all 9 stages (+ nobody standing in water, no waders in Iron Harbour); new test_stages_070; dialogue/story/stage_data updated. Last full run: all suites pass (before the last spot/anchor edits; rerun pending).
+6. ElevenLabs audio — 9 of 10 done (music_night_city, music_iron_harbour instrumental; 3 ambiences; rpg_launch, wall_break, prop_engine, forklift_engine, cutter_horn), loudnormed (-16 music/fx, -20 loops). music_canyon_airfield FAILED: ElevenLabs credits exhausted (~1,000 left, a 60 s track needs ~1,800; credits reset 2026-12-21). Stage 8 falls back to the player's chosen track.
+7. Review shots — done. `tools/shot_v070.gd` → `/workspace/firebreak_shots/v070/` (23 PNGs). Fixes from review: snipers re-planted on sills/roofs/crane steel, Canyon shimmer smear, buggy anchor, plate text fit, numbered score tabs, patrol cutter enlarged (scale 0.72, hold 0.80) so it reads as a boss; the shot script now clears view particles/blasts before each capture (backblast puffs piled up during fast-forward — shot artifact, not in play).
+8. Docs — done. CHANGELOG, README, HANDOFF, NOTICE (0.7.0 art, ElevenLabs audio, update-check note). Full `tools/test.sh` on the box: 33 suites, 4,535 checks, 0 failures.
+9. Commit + local tag v0.7.0 (QuietByte), then git bundle to the laptop per SYNC_NOTES.md.
+
+---
 # CHECKPOINT — Firebreak 0.6.0
 
 Updated: 2026-11-29 (PKT, UTC+5). Built on the box in a git clone of laptop main fdb4297
