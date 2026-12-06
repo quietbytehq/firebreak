@@ -36,6 +36,8 @@ A Snap Store package named `firebreak-game` is set up in this repository. Once i
 
 From this source tree, run `./tools/build-linux.sh` once, then `./play.sh`. The game starts fullscreen; F11 toggles windowed mode. This is an early development build (stages 1 to 9 of a planned twelve); public tags are marked as pre-release until later stages ship.
 
+**How to Play (PDF):** [docs/Firebreak-How-to-Play.pdf](docs/Firebreak-How-to-Play.pdf) — controls, goal and scoring on one page; also included in the release downloads.
+
 ## How it plays
 
 - The stage lasts at most **3 minutes**. Down the enemy quota to clear early, or survive
