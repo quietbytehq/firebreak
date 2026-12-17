@@ -71,7 +71,7 @@ jobs:
           else
             printf '%s\n' "Firebreak ${TAG}. See README.md and CHANGELOG.md." > release_body.md
           fi
-      - uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@v3
         with:
           files: dist/*
           prerelease: true
