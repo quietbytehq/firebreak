@@ -46,7 +46,7 @@ jobs:
           cp LICENSE NOTICE build/windows/
           (cd build/windows && zip -qr "../../dist/Firebreak-$VERSION-windows-x86_64.zip" .)
           (cd dist && sha256sum $(ls -1 | grep -v "^SHA256SUMS") > "SHA256SUMS-$VERSION")
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: packages
           path: dist/
